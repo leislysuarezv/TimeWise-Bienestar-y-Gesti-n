@@ -5,205 +5,608 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planificador Interactivo | TimeWise</title>
     <link rel="stylesheet" href="estilos.css">
+    <style>
+        :root {
+            --fondo-claro: #ffffff;
+            --fondo-suave: #f5f5f7;
+            --cuadro-color: linear-gradient(180deg, #f2f9f5 0%, #fffaf0 100%);
+            --separador-color: linear-gradient(135deg, #eef7f2 0%, #f8faf3 50%, #fef7e6 100%);
+            --texto-principal: #1d1d1f;
+            --texto-secundario: #6e6e73;
+            --borde-sutil: #e5e5ea;
+            --borde-cuadro: #e2ebe5;
+            --acento-verde: #1f6f54;
+            --acento-verde-claro: #e2f1ea;
+            --acento-ambar: #c97306;
+            --acento-ambar-claro: #fef0c7;
+        }
+
+        body {
+            background: var(--fondo-claro);
+            color: var(--texto-principal);
+            margin: 0;
+        }
+
+        .contenedor-planificador {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 28px 24px 72px 24px;
+            box-sizing: border-box;
+        }
+
+        .volver-inicio {
+            display: inline-block;
+            color: var(--acento-verde);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .volver-inicio:hover {
+            text-decoration: underline;
+        }
+
+        /* Cuadro principal con degradado suave */
+        .cuadro-titulo-planificador {
+            background: var(--cuadro-color);
+            border: 1px solid var(--borde-cuadro);
+            border-radius: 26px;
+            padding: 36px 32px;
+            margin-bottom: 34px;
+            box-shadow: 0 16px 36px -24px rgba(29, 29, 31, 0.2);
+        }
+
+        .etiqueta-seccion {
+            background: var(--acento-ambar-claro);
+            color: var(--acento-ambar);
+            font-size: 11.5px;
+            padding: 4px 12px;
+            border-radius: 980px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .cuadro-titulo-planificador h1 {
+            font-size: clamp(1.85rem, 4vw, 2.7rem);
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+            margin: 0 0 12px 0;
+            color: var(--texto-principal);
+            max-width: 760px;
+        }
+
+        .cuadro-titulo-planificador > p {
+            margin: 0 0 20px 0;
+            font-size: 16px;
+            line-height: 1.55;
+            color: var(--texto-secundario);
+            max-width: 680px;
+        }
+
+        .imagen-planificador {
+            width: 100%;
+            max-height: 320px;
+            object-fit: cover;
+            border-radius: 20px;
+            display: block;
+            box-shadow: 0 14px 30px -22px rgba(0, 0, 0, 0.22);
+        }
+
+        /* Tarjeta de formulario con degradado suave */
+        .bloque-formulario {
+            background: var(--separador-color);
+            border: 1px solid var(--borde-cuadro);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 34px;
+        }
+
+        .bloque-formulario h2 {
+            color: var(--texto-principal);
+            margin: 0 0 8px 0;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+        }
+
+        .bloque-formulario > p {
+            font-size: 14.5px;
+            color: var(--texto-secundario);
+            margin: 0 0 18px 0;
+            line-height: 1.55;
+        }
+
+        .grid-campos {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .etiqueta-campo {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--texto-principal);
+            margin-bottom: 6px;
+        }
+
+        .campo-entrada {
+            width: 100%;
+            padding: 11px 14px;
+            border-radius: 12px;
+            border: 1px solid var(--borde-cuadro);
+            font-size: 14px;
+            background: #ffffff;
+            color: var(--texto-principal);
+            box-sizing: border-box;
+        }
+
+        .campo-entrada:focus {
+            outline: 2px solid rgba(31, 111, 84, 0.25);
+            border-color: var(--acento-verde);
+        }
+
+        .btn-accion-verde {
+            background: var(--acento-verde);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 980px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-accion-verde:hover {
+            transform: scale(1.02);
+            opacity: 0.95;
+        }
+
+        /* Tabla limpia */
+        .seccion-rutina {
+            margin-bottom: 34px;
+        }
+
+        .cabecera-rutina {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .cabecera-rutina h2 {
+            color: var(--texto-principal);
+            font-size: 1.4rem;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        .contador-bloques {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--acento-verde);
+        }
+
+        .marco-tabla {
+            overflow-x: auto;
+            border-radius: 18px;
+            border: 1px solid var(--borde-sutil);
+            background: #ffffff;
+        }
+
+        .tabla-rutina {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .tabla-rutina thead th {
+            background: var(--fondo-suave);
+            color: var(--texto-principal);
+            padding: 13px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            border-bottom: 1px solid var(--borde-sutil);
+        }
+
+        .tabla-rutina tbody tr {
+            border-bottom: 1px solid var(--borde-sutil);
+            transition: background-color 0.2s ease;
+        }
+
+        .tabla-rutina tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        .tabla-rutina tbody tr:hover {
+            background: #fafafa;
+        }
+
+        .tabla-rutina tbody td {
+            padding: 13px 16px;
+            font-size: 14px;
+            color: var(--texto-principal);
+            vertical-align: middle;
+        }
+
+        .celda-hora {
+            color: var(--texto-secundario);
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .fila-completada .celda-actividad {
+            text-decoration: line-through;
+            color: var(--texto-secundario);
+            opacity: 0.8;
+        }
+
+        .acciones-fila {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hecho-fila {
+            background: var(--acento-verde-claro);
+            color: var(--acento-verde);
+            border: none;
+            padding: 6px 12px;
+            border-radius: 980px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .btn-hecho-fila.activa {
+            background: var(--acento-verde);
+            color: #ffffff;
+        }
+
+        .btn-eliminar-fila {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 980px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .barra-acciones-inferior {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            padding-top: 8px;
+        }
+
+        .btn-imprimir-suave {
+            background: var(--fondo-suave);
+            color: var(--texto-principal);
+            border: 1px solid var(--borde-sutil);
+            padding: 9px 18px;
+            border-radius: 980px;
+            font-weight: 600;
+            font-size: 13.5px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-imprimir-suave:hover {
+            background: #ededf0;
+        }
+
+        .enlaces-modulos-pie {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        footer {
+            background: var(--separador-color);
+            border-top: 1px solid var(--borde-cuadro);
+            padding: 22px 16px;
+            text-align: center;
+        }
+
+        @media (max-width: 680px) {
+            .grid-campos {
+                grid-template-columns: 1fr;
+            }
+
+            .contenedor-planificador {
+                padding: 20px 16px 56px 16px;
+            }
+
+            .cuadro-titulo-planificador,
+            .bloque-formulario {
+                padding: 24px 18px;
+                border-radius: 22px;
+            }
+
+            .imagen-planificador {
+                max-height: 220px;
+            }
+        }
+
+        @media print {
+            header,
+            footer,
+            .volver-inicio,
+            .bloque-formulario,
+            .btn-imprimir-suave,
+            .enlaces-modulos-pie,
+            .th-acciones,
+            .td-acciones {
+                display: none !important;
+            }
+
+            .contenedor-planificador {
+                padding: 0;
+                max-width: 100%;
+            }
+
+            .cuadro-titulo-planificador {
+                box-shadow: none;
+                border-radius: 14px;
+                padding: 20px;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
 </head>
 <body>
 
     <!-- ENCABEZADO -->
-   <header class="encabezado">
-    <div class="logo">
-        🌿 TimeWise <span class="badge-bienestar" data-es="Bienestar UNAD" data-en="UNAD Wellness">Bienestar UNAD</span>
-    </div>
-    
-    <!-- Botón Hamburguesa para Móviles -->
-    <button class="btn-hamburguesa" onclick="alternarMenuMovil()" aria-label="Abrir menú">
-        ☰
-    </button>
-
-    <nav class="navegacion" id="menu-navegacion">
-        <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
-        
-        <!-- MENÚ DESPLEGABLE DE MÓDULOS -->
-        <div class="menu-desplegable">
-            <span class="enlace-desplegable" data-es="Módulos ▾" data-en="Modules ▾">Módulos ▾</span>
-            <div class="contenido-desplegable">
-                <a href="modulo1.html" data-es="Módulo 1: Fundamentos" data-en="Module 1: Fundamentals">Módulo 1: Fundamentos</a>
-                <a href="modulo2.html" data-es="Módulo 2: Técnicas" data-en="Module 2: Techniques">Module 2: Techniques</a>
-                <a href="modulo3.html" data-es="Módulo 3: Herramientas" data-en="Module 3: Tools">Module 3: Tools</a>
-                <a href="modulo4.html" data-es="Módulo 4: Bienestar" data-en="Module 4: Wellness">Module 4: Wellness</a>
-                <a href="modulo5.html" data-es="Módulo 5: Hábitos" data-en="Module 5: Habits">Module 5: Habits</a>
-            </div>
+    <header class="encabezado">
+        <div class="logo">
+            🌿 TimeWise <span class="badge-bienestar" data-es="Planificador" data-en="Planner">Planificador</span>
         </div>
+        
+        <button class="btn-hamburguesa" onclick="alternarMenuMovil()" aria-label="Abrir menú">☰</button>
 
-        <a href="rutina.html" data-es="Planificador" data-en="Planner">Planner</a>
-        <a href="creditos.html" data-es="Créditos" data-en="Credits">Créditos</a>
-    </nav>
+        <nav class="navegacion" id="menu-navegacion">
+            <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
+            
+            <div class="menu-desplegable">
+                <span class="enlace-desplegable" data-es="Módulos ▾" data-en="Modules ▾">Módulos ▾</span>
+                <div class="contenido-desplegable">
+                    <a href="modulo1.html" data-es="Módulo 1: Fundamentos" data-en="Module 1: Fundamentals">Módulo 1: Fundamentos</a>
+                    <a href="modulo2.html" data-es="Módulo 2: Técnicas" data-en="Module 2: Techniques">Módulo 2: Técnicas</a>
+                    <a href="modulo3.html" data-es="Módulo 3: Herramientas" data-en="Module 3: Tools">Módulo 3: Tools</a>
+                    <a href="modulo4.html" data-es="Módulo 4: Bienestar" data-en="Module 4: Wellness">Módulo 4: Bienestar</a>
+                    <a href="modulo5.html" data-es="Módulo 5: Hábitos" data-en="Module 5: Habits">Módulo 5: Habits</a>
+                </div>
+            </div>
 
-    <div class="selector-idioma">
-        <button onclick="cambiarIdiomaPersonalizado('es')">ES</button>
-        <button onclick="cambiarIdiomaPersonalizado('en')">EN</button>
-    </div>
-</header>
+            <a href="rutina.html" data-es="Planificador" data-en="Planner">Planificador</a>
+            <a href="creditos.html" data-es="Créditos" data-en="Credits">Créditos</a>
+        </nav>
+
+        <div class="selector-idioma">
+            <button onclick="cambiarIdiomaPersonalizado('es')">ES</button>
+            <button onclick="cambiarIdiomaPersonalizado('en')">EN</button>
+        </div>
+    </header>
 
     <!-- CONTENIDO PRINCIPAL DEL PLANIFICADOR -->
-    <main class="contenedor-principal">
+    <main class="contenedor-planificador">
         
-        <div class="migas-pan">
-            <a href="index.html" data-es="← Volver al inicio" data-en="← Back to home">← Volver al inicio</a>
-        </div>
+        <a href="index.html" class="volver-inicio" data-es="← Volver al inicio" data-en="← Back to home">← Volver al inicio</a>
 
-        <section class="seccion-contenido">
-            
-            <span class="etiqueta-hero" data-es="Herramienta Interactiva" data-en="Interactive Tool">Herramienta Interactiva</span>
+        <section class="cuadro-titulo-planificador">
+            <span class="etiqueta-seccion" data-es="Herramienta Interactiva" data-en="Interactive Tool">Herramienta Interactiva</span>
             
             <h1 data-es="Planificador de Rutinas y Hábitos de Estudio" 
                 data-en="Routine and Study Habits Planner">
                 Planificador de Rutinas y Hábitos de Estudio
             </h1>
 
-            <p class="texto-explicativo" 
-               data-es="Organiza tu jornada académica agregando bloques de estudio o actividades de bienestar. Esta herramienta te ayuda a visualizar tus pendientes diarios para evitar el estrés y mantener el enfoque." 
-               data-en="Organize your academic day by adding study blocks or wellness activities. This tool helps you visualize your daily tasks to avoid stress and maintain focus.">
-               Organiza tu jornada académica agregando bloques de estudio o actividades de bienestar. Esta herramienta te ayuda a visualizar tus pendientes diarios para evitar el estrés y mantener el enfoque.
+            <p data-es="Organiza tu jornada agregando bloques de estudio, trabajo o pausas de bienestar para visualizar tu día con claridad y sin saturarte." 
+               data-en="Organize your day by adding study, work, or wellness blocks so you can see your schedule clearly without feeling overwhelmed.">
+               Organiza tu jornada agregando bloques de estudio, trabajo o pausas de bienestar para visualizar tu día con claridad y sin saturarte.
             </p>
 
-            <!-- IMAGEN DE CALENDARIO / AGENDA -->
-            <div style="margin: 20px 0 30px 0; text-align: center;">
-                <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1000&q=80" alt="Estudiante organizando sus metas y calendario" style="width: 100%; max-height: 300px; object-fit: cover; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-            </div>
+            <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1000&q=80"
+                 alt="Organización de rutina y metas diarias"
+                 class="imagen-planificador">
+        </section>
 
-            <!-- FORMULARIO PARA AGREGAR ACTIVIDADES -->
-            <div class="caja-interactiva" style="background-color: #f7fafc; border-color: #e2e8f0;">
-                <h3 data-es="✏️ Agregar nuevo bloque a tu día" data-en="✏️ Add new block to your day">✏️ Agregar nuevo bloque a tu día</h3>
-                
-                <form id="form-rutina" onsubmit="agregarActividad(event)" style="display: flex; flex-direction: column; gap: 15px; margin-top: 15px;">
+        <!-- FORMULARIO PARA AGREGAR ACTIVIDADES -->
+        <section class="bloque-formulario">
+            <h2 data-es="Agregar nuevo bloque a tu día" data-en="Add a new block to your day">Agregar nuevo bloque a tu día</h2>
+            <p data-es="Define la franja horaria y el propósito del bloque para armar una rutina realista." data-en="Set the time slot and block goal to build a realistic routine.">Define la franja horaria y el propósito del bloque para armar una rutina realista.</p>
+            
+            <form id="form-rutina" onsubmit="agregarActividad(event)">
+                <div class="grid-campos">
                     <div>
-                        <label style="display: block; font-size: 13px; font-weight: 600; color: #4a5568; margin-bottom: 5px;" data-es="Hora o Bloque Temporal:" data-en="Time or Block:">Hora o Bloque Temporal:</label>
-                        <input type="text" id="input-hora" placeholder="Ej. 08:00 AM - 10:00 AM" 
+                        <label for="input-hora" class="etiqueta-campo" data-es="Hora o franja:" data-en="Time or slot:">Hora o franja:</label>
+                        <input type="text" id="input-hora" class="campo-entrada"
+                               placeholder="Ej. 08:00 AM - 10:00 AM" 
                                data-es-placeholder="Ej. 08:00 AM - 10:00 AM" 
-                               data-en-placeholder="E.g. 08:00 AM - 10:00 AM" required style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e0; font-size: 14px;">
+                               data-en-placeholder="E.g. 08:00 AM - 10:00 AM" required>
                     </div>
 
                     <div>
-                        <label style="display: block; font-size: 13px; font-weight: 600; color: #4a5568; margin-bottom: 5px;" data-es="Actividad Académica / Descanso:" data-en="Academic Activity / Rest:">Actividad Académica / Descanso:</label>
-                        <input type="text" id="input-actividad" placeholder="Ej. Estudio de Ingeniería Multimedia / Pausa activa" 
-                               data-es-placeholder="Ej. Estudio de Ingeniería Multimedia / Pausa activa" 
-                               data-en-placeholder="E.g. Multimedia Engineering study / Active break" required style="width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #cbd5e0; font-size: 14px;">
+                        <label for="input-actividad" class="etiqueta-campo" data-es="Actividad o pausa:" data-en="Activity or break:">Actividad o pausa:</label>
+                        <input type="text" id="input-actividad" class="campo-entrada"
+                               placeholder="Ej. Bloque de estudio y pausa activa" 
+                               data-es-placeholder="Ej. Bloque de estudio y pausa activa" 
+                               data-en-placeholder="E.g. Study block and active break" required>
                     </div>
-
-                    <button type="submit" class="btn-principal" style="align-self: flex-start; cursor: pointer; border: none;" data-es="+ Añadir a mi rutina" data-en="+ Add to my routine">+ Añadir a mi rutina</button>
-                </form>
-            </div>
-
-            <!-- TABLA / LISTA DE ACTIVIDADES REGISTRADAS -->
-            <div style="margin-top: 35px;">
-                <h3 style="color: #2d3748; font-size: 20px; margin-bottom: 15px;" data-es="📋 Tu rutina organizada del día" data-en="📋 Your organized daily routine">📋 Tu rutina organizada del día</h3>
-                
-                <div style="overflow-x: auto;">
-                    <table style="width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
-                        <thead>
-                            <tr style="background-color: #2f855a; color: white; text-align: left;">
-                                <th style="padding: 12px 15px; font-size: 14px;" data-es="Horario" data-en="Schedule">Horario</th>
-                                <th style="padding: 12px 15px; font-size: 14px;" data-es="Actividad" data-en="Activity">Actividad</th>
-                                <th style="padding: 12px 15px; font-size: 14px; text-align: center;" data-es="Acciones" data-en="Actions">Acciones</th>
-                            </tr>
-                        </thead>
-                        <tbody id="lista-rutina">
-                            <!-- Filas de ejemplo iniciales con soporte bilingüe -->
-                            <tr style="border-bottom: 1px solid #e2e8f0;">
-                                <td style="padding: 12px 15px; font-size: 14px; color: #4a5568;">07:00 AM - 08:00 AM</td>
-                                <td style="padding: 12px 15px; font-size: 14px; color: #2d3748;" data-es="Preparación matutina y desayuno consciente 🍃" data-en="Morning preparation and mindful breakfast 🍃">Preparación matutina y desayuno consciente 🍃</td>
-                                <td style="padding: 12px 15px; text-align: center;">
-                                    <button onclick="eliminarFila(this)" style="background: #fed7d7; color: #c53030; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px;" data-es="Eliminar" data-en="Delete">Eliminar</button>
-                                </td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid #e2e8f0;">
-                                <td style="padding: 12px 15px; font-size: 14px; color: #4a5568;">09:00 AM - 11:00 AM</td>
-                                <td style="padding: 12px 15px; font-size: 14px; color: #2d3748;" data-es="Bloque Pomodoro: Lecturas universitarias y apuntes 📚" data-en="Pomodoro Block: University readings and notes 📚">Bloque Pomodoro: Lecturas universitarias y apuntes 📚</td>
-                                <td style="padding: 12px 15px; text-align: center;">
-                                    <button onclick="eliminarFila(this)" style="background: #fed7d7; color: #c53030; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px;" data-es="Eliminar" data-en="Delete">Eliminar</button>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
                 </div>
-            </div>
 
-            <!-- NAVEGACIÓN INFERIOR Y BOTÓN DE IMPRESIÓN -->
-            <div class="navegacion-paginas" style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px; flex-wrap: wrap; gap: 15px;">
-                <button onclick="window.print()" style="background: #2b6cb0; color: white; border: none; padding: 10px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 14px;" data-es="🖨️ Imprimir / Guardar PDF" data-en="🖨️ Print / Save PDF">
-                    🖨️ Imprimir / Guardar PDF
-                </button>
-            </div>
+                <button type="submit" class="btn-accion-verde" data-es="+ Añadir a mi rutina" data-en="+ Add to my routine">+ Añadir a mi rutina</button>
+            </form>
+        </section>
 
-            <!-- NAVEGACIÓN INFERIOR -->
-            <div class="navegacion-paginas" style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px;">
+        <!-- TABLA DE ACTIVIDADES REGISTRADAS -->
+        <section class="seccion-rutina">
+            <div class="cabecera-rutina">
+                <h2 data-es="Tu rutina organizada del día" data-en="Your organized daily routine">Tu rutina organizada del día</h2>
+                <span id="contador-rutina" class="contador-bloques">0/2 listos</span>
+            </div>
+            
+            <div class="marco-tabla">
+                <table class="tabla-rutina">
+                    <thead>
+                        <tr>
+                            <th data-es="Horario" data-en="Schedule">Horario</th>
+                            <th data-es="Actividad" data-en="Activity">Actividad</th>
+                            <th class="th-acciones" style="text-align: center;" data-es="Acciones" data-en="Actions">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lista-rutina">
+                        <tr>
+                            <td class="celda-hora">07:00 AM - 08:00 AM</td>
+                            <td class="celda-actividad" data-es="Preparación matutina y desayuno tranquilo 🍃" data-en="Morning prep and calm breakfast 🍃">Preparación matutina y desayuno tranquilo 🍃</td>
+                            <td class="td-acciones">
+                                <div class="acciones-fila">
+                                    <button type="button" onclick="alternarHechoFila(this)" class="btn-hecho-fila" data-es="Listo" data-en="Done">Listo</button>
+                                    <button type="button" onclick="eliminarFila(this)" class="btn-eliminar-fila" data-es="Eliminar" data-en="Delete">Eliminar</button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="celda-hora">09:00 AM - 11:00 AM</td>
+                            <td class="celda-actividad" data-es="Bloque Pomodoro: Lecturas y apuntes 📚" data-en="Pomodoro Block: Readings and notes 📚">Bloque Pomodoro: Lecturas y apuntes 📚</td>
+                            <td class="td-acciones">
+                                <div class="acciones-fila">
+                                    <button type="button" onclick="alternarHechoFila(this)" class="btn-hecho-fila" data-es="Listo" data-en="Done">Listo</button>
+                                    <button type="button" onclick="eliminarFila(this)" class="btn-eliminar-fila" data-es="Eliminar" data-en="Delete">Eliminar</button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ACCIONES Y NAVEGACIÓN INFERIOR -->
+        <div class="barra-acciones-inferior">
+            <button type="button" onclick="window.print()" class="btn-imprimir-suave" data-es="🖨️ Imprimir / Guardar PDF" data-en="🖨️ Print / Save PDF">
+                🖨️ Imprimir / Guardar PDF
+            </button>
+
+            <div class="enlaces-modulos-pie">
                 <a href="modulo5.html" class="btn-secundario" data-es="← Módulo 5" data-en="← Module 5">← Módulo 5</a>
                 <a href="creditos.html" class="btn-principal" data-es="Créditos →" data-en="Credits →">Créditos →</a>
             </div>
+        </div>
 
-        </section>
     </main>
 
     <!-- PIE DE PÁGINA -->
     <footer>
-        <p data-es="Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia" data-en="National Open and Distance University - UNAD | Multimedia Engineering">
+        <p style="margin: 0; font-size: 13.5px; font-weight: 600; color: var(--texto-secundario);"
+           data-es="Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia"
+           data-en="National Open and Distance University - UNAD | Multimedia Engineering">
             Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia
         </p>
     </footer>
 
-    <!-- SCRIPT ESPECÍFICO PARA EL PLANIFICADOR -->
     <script>
+        function obtenerIdiomaPlanificador() {
+            if (document.documentElement.lang === 'en') return 'en';
+            return localStorage.getItem('idiomaTimeWise') || 'es';
+        }
+
+        function actualizarContadorRutina() {
+            const filas = document.querySelectorAll('#lista-rutina tr');
+            const completadas = document.querySelectorAll('#lista-rutina tr.fila-completada').length;
+            const contador = document.getElementById('contador-rutina');
+            if (!contador) return;
+
+            const idioma = obtenerIdiomaPlanificador();
+            contador.textContent = idioma === 'en'
+                ? `${completadas}/${filas.length} done`
+                : `${completadas}/${filas.length} listos`;
+        }
+
+        function alternarHechoFila(boton) {
+            const fila = boton.closest('tr');
+            if (!fila) return;
+            const marcada = fila.classList.toggle('fila-completada');
+            boton.classList.toggle('activa', marcada);
+            actualizarContadorRutina();
+        }
+
         function agregarActividad(event) {
             event.preventDefault();
             
-            const hora = document.getElementById('input-hora').value;
-            const actividad = document.getElementById('input-actividad').value;
-            const tbody = document.getElementById('lista-rutina');
+            const hora = document.getElementById('input-hora').value.trim();
+            const actividad = document.getElementById('input-actividad').value.trim();
+            if (!hora || !actividad) return;
 
+            const tbody = document.getElementById('lista-rutina');
             const nuevaFila = document.createElement('tr');
-            nuevaFila.style.borderBottom = "1px solid #e2e8f0";
-            
-            const textoEliminarES = "Eliminar";
-            const textoEliminarEN = "Delete";
+            const idiomaActual = obtenerIdiomaPlanificador();
+
+            const textoListo = idiomaActual === 'en' ? 'Done' : 'Listo';
+            const textoEliminar = idiomaActual === 'en' ? 'Delete' : 'Eliminar';
 
             nuevaFila.innerHTML = `
-                <td style="padding: 12px 15px; font-size: 14px; color: #4a5568;">${hora}</td>
-                <td style="padding: 12px 15px; font-size: 14px; color: #2d3748;" data-es="${actividad}" data-en="${actividad}">${actividad}</td>
-                <td style="padding: 12px 15px; text-align: center;">
-                    <button onclick="eliminarFila(this)" style="background: #fed7d7; color: #c53030; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-size: 12px;" data-es="${textoEliminarES}" data-en="${textoEliminarEN}">${textoEliminarES}</button>
+                <td class="celda-hora"></td>
+                <td class="celda-actividad"></td>
+                <td class="td-acciones">
+                    <div class="acciones-fila">
+                        <button type="button" onclick="alternarHechoFila(this)" class="btn-hecho-fila" data-es="Listo" data-en="Done">${textoListo}</button>
+                        <button type="button" onclick="eliminarFila(this)" class="btn-eliminar-fila" data-es="Eliminar" data-en="Delete">${textoEliminar}</button>
+                    </div>
                 </td>
             `;
 
-            tbody.appendChild(nuevaFila);
+            nuevaFila.querySelector('.celda-hora').textContent = hora;
+            const celdaAct = nuevaFila.querySelector('.celda-actividad');
+            celdaAct.textContent = actividad;
+            celdaAct.setAttribute('data-es', actividad);
+            celdaAct.setAttribute('data-en', actividad);
 
-            // Limpiar formulario
+            tbody.appendChild(nuevaFila);
+            actualizarContadorRutina();
+
             document.getElementById('input-hora').value = '';
             document.getElementById('input-actividad').value = '';
         }
 
         function eliminarFila(boton) {
             const fila = boton.closest('tr');
-            fila.remove();
+            if (fila) {
+                fila.remove();
+                actualizarContadorRutina();
+            }
         }
 
-        // Función personalizada para traducir también los placeholders de los inputs
         function cambiarIdiomaPersonalizado(idioma) {
-            // Llama a la función original de tu script.js si existe
             if (typeof cambiarIdioma === 'function') {
                 cambiarIdioma(idioma);
             }
+            document.documentElement.lang = idioma;
 
-            // Traduce los placeholders de los inputs específicos del planificador
             const inputs = document.querySelectorAll('[data-es-placeholder]');
-            inputs.forEach(input => {
-                if (idioma === 'en') {
-                    input.placeholder = input.getAttribute('data-en-placeholder');
-                } else {
-                    input.placeholder = input.getAttribute('data-es-placeholder');
-                }
+            inputs.forEach((input) => {
+                input.placeholder = idioma === 'en'
+                    ? input.getAttribute('data-en-placeholder')
+                    : input.getAttribute('data-es-placeholder');
             });
+
+            actualizarContadorRutina();
         }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            actualizarContadorRutina();
+        });
     </script>
     <script src="script.js"></script>
+    <script>registrarModuloVisto(6);</script>
 </body>
 </html>
