@@ -6,19 +6,343 @@
     <title>Créditos | TimeWise</title>
     <link rel="stylesheet" href="estilos.css">
     <style>
-        /* Estilo adaptable para evitar recortes en celulares y tablets */
-        .layout-responsive {
-            display: grid;
-            grid-template-columns: 260px 1fr;
-            gap: 30px;
-            align-items: start;
+        :root {
+            --fondo-claro: #ffffff;
+            --fondo-suave: #f5f5f7;
+            --cuadro-color: linear-gradient(180deg, #f2f9f5 0%, #fffaf0 100%);
+            --separador-color: linear-gradient(135deg, #eef7f2 0%, #f8faf3 50%, #fef7e6 100%);
+            --texto-principal: #1d1d1f;
+            --texto-secundario: #6e6e73;
+            --borde-sutil: #e5e5ea;
+            --borde-cuadro: #e2ebe5;
+            --acento-verde: #1f6f54;
+            --acento-verde-claro: #e2f1ea;
+            --acento-ambar: #c97306;
+            --acento-ambar-claro: #fef0c7;
         }
-        @media (max-width: 900px) {
-            .layout-responsive {
-                grid-template-columns: 1fr !important;
+
+        body {
+            background: var(--fondo-claro);
+            color: var(--texto-principal);
+            margin: 0;
+        }
+
+        .contenedor-creditos {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 28px 24px 72px 24px;
+            box-sizing: border-box;
+        }
+
+        .volver-inicio {
+            display: inline-block;
+            color: var(--acento-verde);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .volver-inicio:hover {
+            text-decoration: underline;
+        }
+
+        /* Cuadro principal con degradado suave */
+        .cuadro-titulo-creditos {
+            background: var(--cuadro-color);
+            border: 1px solid var(--borde-cuadro);
+            border-radius: 26px;
+            padding: 36px 32px;
+            margin-bottom: 38px;
+            box-shadow: 0 16px 36px -24px rgba(29, 29, 31, 0.2);
+        }
+
+        .etiqueta-seccion {
+            background: var(--acento-ambar-claro);
+            color: var(--acento-ambar);
+            font-size: 11.5px;
+            padding: 4px 12px;
+            border-radius: 980px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .cuadro-titulo-creditos h1 {
+            font-size: clamp(1.85rem, 4vw, 2.75rem);
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+            margin: 0 0 12px 0;
+            color: var(--texto-principal);
+            max-width: 760px;
+        }
+
+        .cuadro-titulo-creditos > p {
+            margin: 0 0 22px 0;
+            font-size: 16px;
+            line-height: 1.55;
+            color: var(--texto-secundario);
+            max-width: 680px;
+        }
+
+        .enlaces-rapidos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .enlace-pildora {
+            background: #ffffff;
+            color: var(--texto-principal);
+            border: 1px solid var(--borde-cuadro);
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 980px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .enlace-pildora:hover {
+            background: #f3f7f4;
+        }
+
+        /* Secciones limpias a ancho completo */
+        .seccion-creditos {
+            padding-bottom: 36px;
+            border-bottom: 1px solid var(--borde-sutil);
+            margin-bottom: 36px;
+        }
+
+        .seccion-creditos h2 {
+            font-size: clamp(1.5rem, 2.9vw, 2.05rem);
+            letter-spacing: -0.02em;
+            color: var(--texto-principal);
+            margin: 0 0 20px 0;
+            line-height: 1.15;
+        }
+
+        .grid-tarjetas-doble {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .ficha-credito {
+            background: var(--fondo-suave);
+            padding: 24px;
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .miniatura-avatar {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 18%;
+            flex-shrink: 0;
+            background: #ffffff;
+            border: 3px solid #ffffff;
+            box-shadow: 0 10px 20px -8px rgba(0, 0, 0, 0.22);
+        }
+
+        .ficha-credito h3 {
+            color: var(--texto-secundario);
+            margin: 0 0 4px 0;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .nombre-destacado {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--acento-verde);
+            margin: 0 0 6px 0;
+        }
+
+        .descripcion-ficha {
+            font-size: 14px;
+            color: var(--texto-secundario);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .tarjeta-institucional {
+            background: var(--separador-color);
+            border: 1px solid var(--borde-cuadro);
+            padding: 24px;
+            border-radius: 22px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .caja-logo-unad {
+            background: #ffffff;
+            border: 1px solid var(--borde-cuadro);
+            border-radius: 18px;
+            height: 180px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+
+        .logo-unad-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+        }
+
+        .tarjeta-institucional h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.25rem;
+            color: var(--texto-principal);
+        }
+
+        .tarjeta-institucional p {
+            margin: 0 0 6px 0;
+            font-size: 14.5px;
+            color: var(--texto-secundario);
+            line-height: 1.5;
+        }
+
+        .tarjeta-institucional p:last-child {
+            margin-bottom: 0;
+            font-weight: 600;
+            color: var(--acento-verde);
+        }
+
+        .lista-recursos {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .item-recurso {
+            background: var(--fondo-suave);
+            padding: 10px 16px;
+            border-radius: 980px;
+            font-size: 13.5px;
+            color: var(--texto-principal);
+            font-weight: 600;
+        }
+
+        .bloque-referencias {
+            background: var(--fondo-suave);
+            padding: 22px 24px;
+            border-radius: 20px;
+            word-break: break-word;
+        }
+
+        .bloque-referencias h3 {
+            margin: 0 0 12px 0;
+            font-size: 1rem;
+            color: var(--texto-principal);
+        }
+
+        .lista-referencias {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 13.5px;
+            color: var(--texto-secundario);
+            line-height: 1.65;
+        }
+
+        .lista-referencias li {
+            margin-bottom: 8px;
+        }
+
+        .lista-referencias li:last-child {
+            margin-bottom: 0;
+        }
+
+        .enlace-consulta {
+            color: var(--acento-verde);
+            text-decoration: none;
+            font-weight: 600;
+            margin-left: 4px;
+        }
+
+        .enlace-consulta:hover {
+            text-decoration: underline;
+        }
+
+        .navegacion-inferior {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .revelar-scroll {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .revelar-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background: var(--separador-color);
+            border-top: 1px solid var(--borde-cuadro);
+            padding: 22px 16px;
+            text-align: center;
+        }
+
+        @media (max-width: 720px) {
+            .tarjeta-institucional {
+                grid-template-columns: 1fr;
             }
-            .sidebar-creditos {
-                display: none !important; /* Oculta el índice lateral en móviles para ganar espacio */
+
+            .caja-logo-unad {
+                height: 190px;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .grid-tarjetas-doble {
+                grid-template-columns: 1fr;
+            }
+
+            .ficha-credito {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .miniatura-avatar {
+                width: 124px;
+                height: 124px;
+            }
+
+            .contenedor-creditos {
+                padding: 20px 16px 56px 16px;
+            }
+
+            .cuadro-titulo-creditos {
+                padding: 24px 18px;
+                border-radius: 22px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .revelar-scroll {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
             }
         }
     </style>
@@ -40,14 +364,14 @@
                 <span class="enlace-desplegable" data-es="Módulos ▾" data-en="Modules ▾">Módulos ▾</span>
                 <div class="contenido-desplegable">
                     <a href="modulo1.html" data-es="Módulo 1: Fundamentos" data-en="Module 1: Fundamentals">Módulo 1: Fundamentos</a>
-                    <a href="modulo2.html" data-es="Módulo 2: Técnicas" data-en="Module 2: Techniques">Module 2: Techniques</a>
-                    <a href="modulo3.html" data-es="Módulo 3: Herramientas" data-en="Module 3: Tools">Module 3: Tools</a>
-                    <a href="modulo4.html" data-es="Módulo 4: Bienestar" data-en="Module 4: Wellness">Module 4: Wellness</a>
-                    <a href="modulo5.html" data-es="Módulo 5: Hábitos" data-en="Module 5: Habits">Module 5: Habits</a>
+                    <a href="modulo2.html" data-es="Módulo 2: Técnicas" data-en="Module 2: Techniques">Módulo 2: Técnicas</a>
+                    <a href="modulo3.html" data-es="Módulo 3: Herramientas" data-en="Module 3: Tools">Módulo 3: Tools</a>
+                    <a href="modulo4.html" data-es="Módulo 4: Bienestar" data-en="Module 4: Wellness">Módulo 4: Bienestar</a>
+                    <a href="modulo5.html" data-es="Módulo 5: Hábitos" data-en="Module 5: Habits">Módulo 5: Habits</a>
                 </div>
             </div>
 
-            <a href="rutina.html" data-es="Planificador" data-en="Planner">Planner</a>
+            <a href="rutina.html" data-es="Planificador" data-en="Planner">Planificador</a>
             <a href="creditos.html" data-es="Créditos" data-en="Credits">Créditos</a>
         </nav>
 
@@ -57,137 +381,157 @@
         </div>
     </header>
 
-    <!-- CONTENIDO PRINCIPAL CON DISEÑO ADAPTABLE -->
-    <main class="contenedor-principal layout-responsive">
-        
-        <!-- BARRA LATERAL / ÍNDICE (Se oculta automáticamente en móviles) -->
-        <aside class="sidebar-creditos" style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; position: sticky; top: 90px;">
-            <h4 style="color: #2f855a; margin-top: 0; margin-bottom: 15px; font-size: 16px; border-bottom: 2px solid #e6fffa; padding-bottom: 8px;" data-es="Contenido Créditos" data-en="Credits Contents">Contenido Créditos</h4>
-            <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px;">
-                <li style="margin-bottom: 12px;"><a href="#autor" style="color: #4a5568; text-decoration: none; display: block; padding: 6px 10px; border-radius: 6px; background: #f8fafc;" data-es="👩‍💻 Autora y Director" data-en="👩‍💻 Author & Director">👩‍💻 Autora y Director</a></li>
-                <li style="margin-bottom: 12px;"><a href="#institucion" style="color: #4a5568; text-decoration: none; display: block; padding: 6px 10px; border-radius: 6px; background: #f8fafc;" data-es="🏛️ Marco Institucional" data-en="🏛️ Institutional Framework">🏛️ Marco Institucional</a></li>
-                <li><a href="#recursos" style="color: #4a5568; text-decoration: none; display: block; padding: 6px 10px; border-radius: 6px; background: #f8fafc;" data-es="📸 Recursos y Medios" data-en="📸 Resources & Media">📸 Recursos y Medios</a></li>
+    <!-- CONTENIDO PRINCIPAL A ANCHO COMPLETO -->
+    <main class="contenedor-creditos">
+
+        <a href="index.html" class="volver-inicio" data-es="← Volver al inicio" data-en="← Back to home">← Volver al inicio</a>
+
+        <!-- TÍTULO DENTRO DEL CUADRO DE COLOR SUAVE -->
+        <section class="cuadro-titulo-creditos">
+            <span class="etiqueta-seccion" data-es="Créditos" data-en="Credits">Créditos</span>
+            <h1 data-es="Proyecto TimeWise" data-en="TimeWise Project">
+                Proyecto TimeWise
+            </h1>
+            <p data-es="Sitio multimedia interactivo para el programa de Ingeniería Multimedia." data-en="Interactive multimedia site for the Multimedia Engineering program.">
+                Sitio multimedia interactivo para el programa de Ingeniería Multimedia.
+            </p>
+
+            <div class="enlaces-rapidos">
+                <a href="#autor" class="enlace-pildora" data-es="Equipo" data-en="Team">Equipo</a>
+                <a href="#institucion" class="enlace-pildora" data-es="UNAD" data-en="UNAD">UNAD</a>
+                <a href="#recursos" class="enlace-pildora" data-es="Referencias ›" data-en="References ›">Referencias ›</a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN AUTORA Y TUTOR -->
+        <section id="autor" class="seccion-creditos revelar-scroll">
+            <span class="etiqueta-seccion" data-es="Equipo" data-en="Team">Equipo</span>
+            <h2 data-es="Autoría y Dirección" data-en="Authorship and Direction">Autoría y Dirección</h2>
+
+            <div class="grid-tarjetas-doble">
+                <div class="ficha-credito">
+                    <img src="imagenes/mio.jpeg"
+                         onerror="if(!this.dataset.f){this.dataset.f=1;this.src='imagenes/mio.png';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='imagenes/mio.webp';}"
+                         alt="Leisly V. Suarez."
+                         class="miniatura-avatar">
+                    <div>
+                        <h3 data-es="Autora y Desarrolladora" data-en="Author & Developer">Autora y Desarrolladora</h3>
+                        <p class="nombre-destacado">Leisly V. Suarez.</p>
+                        <p class="descripcion-ficha" data-es="Diseño UI/UX, HTML/CSS y JavaScript." data-en="UI/UX design, HTML/CSS, and JavaScript.">
+                            Diseño UI/UX, HTML/CSS y JavaScript.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="ficha-credito">
+                    <img src="imagenes/f1.jpg"
+                         onerror="if(!this.dataset.f){this.dataset.f=1;this.src='imagenes/f1.png';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='imagenes/f1.webp';}"
+                         alt="Daniel Delgado."
+                         class="miniatura-avatar">
+                    <div>
+                        <h3 data-es="Tutor del Curso" data-en="Course Tutor">Tutor del Curso</h3>
+                        <p class="nombre-destacado">Daniel Delgado.</p>
+                        <p class="descripcion-ficha" data-es="Asesoría y evaluación académica." data-en="Academic guidance and evaluation.">
+                            Asesoría y evaluación académica.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN INSTITUCIÓN -->
+        <section id="institucion" class="seccion-creditos revelar-scroll">
+            <span class="etiqueta-seccion" data-es="Institución" data-en="Institution">Institución</span>
+            <h2 data-es="Marco Institucional" data-en="Institutional Framework">Marco Institucional</h2>
+
+            <div class="tarjeta-institucional">
+                <div class="caja-logo-unad">
+                    <img src="imagenes/logo.webp"
+                         onerror="if(!this.dataset.f){this.dataset.f=1;this.src='imagenes/aliados_logo-UNAD.jpg';}else if(this.dataset.f==='1'){this.dataset.f='2';this.src='imagenes/aliados_logo-UNAD.webp';}"
+                         alt="Logo Universidad Nacional Abierta y a Distancia - UNAD"
+                         class="logo-unad-img">
+                </div>
+                <div>
+                    <h3>Universidad Nacional Abierta y a Distancia</h3>
+                    <p data-es="UNAD · Escuela de Ciencias Básicas, Tecnología e Ingeniería (ECBTI)." data-en="UNAD · School of Basic Sciences, Technology and Engineering (ECBTI).">
+                        UNAD · Escuela de Ciencias Básicas, Tecnología e Ingeniería (ECBTI).
+                    </p>
+                    <p data-es="Ingeniería Multimedia" data-en="Multimedia Engineering">
+                        Ingeniería Multimedia
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN RECURSOS Y MEDIOS -->
+        <section id="recursos" class="seccion-creditos revelar-scroll" style="border-bottom: none; padding-bottom: 12px;">
+            <span class="etiqueta-seccion" data-es="Fuentes" data-en="Sources">Fuentes</span>
+            <h2 data-es="Recursos y Referencias" data-en="Resources and References">Recursos y Referencias</h2>
+
+            <ul class="lista-recursos">
+                <li class="item-recurso" data-es="📸 Fotografías · Unsplash" data-en="📸 Photos · Unsplash">📸 Fotografías · Unsplash</li>
+                <li class="item-recurso" data-es="✨ Iconos · Unicode" data-en="✨ Icons · Unicode">✨ Iconos · Unicode</li>
+                <li class="item-recurso" data-es="📐 Estilos · CSS Grid y Flexbox" data-en="📐 Styles · CSS Grid & Flexbox">📐 Estilos · CSS Grid y Flexbox</li>
             </ul>
-        </aside>
 
-        <!-- SECCIÓN CENTRAL DE CONTENIDOS -->
-        <div>
-            <!-- ENLACE DE RETORNO AL INICIO -->
-            <div style="margin-bottom: 20px;">
-                <a href="index.html" style="color: #2f855a; text-decoration: none; font-weight: 600; font-size: 14px;" data-es="← Volver al inicio" data-en="← Back to home">← Volver al inicio</a>
+            <div class="bloque-referencias">
+                <h3 data-es="Referencias Bibliográficas" data-en="Bibliographic References">Referencias Bibliográficas</h3>
+                <ul class="lista-referencias">
+                    <li>
+                        Covey, S. R. (2003). <em>Los 7 hábitos de la gente altamente efectiva</em>. Paidós.
+                        <a href="https://www.ntslibrary.com/PDF%20Books/7%20Habitos.pdf" target="_blank" rel="noopener noreferrer" class="enlace-consulta" data-es="[Consultar]" data-en="[View]">[Consultar]</a>
+                    </li>
+                    <li>
+                        Cirillo, F. (2018). <em>The Pomodoro Technique</em>. FC Garage.
+                        <a href="https://books.google.co.ve/books?id=rinKDQAAQBAJ&printsec=frontcover" target="_blank" rel="noopener noreferrer" class="enlace-consulta" data-es="[Consultar]" data-en="[View]">[Consultar]</a>
+                    </li>
+                    <li>
+                        Maslach, C., & Leiter, M. P. (2016). Understanding the burnout experience. <em>World Psychiatry</em>.
+                        <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4911784/" target="_blank" rel="noopener noreferrer" class="enlace-consulta" data-es="[Consultar]" data-en="[View]">[Consultar]</a>
+                    </li>
+                    <li>
+                        Clear, J. (2018). <em>Hábitos atómicos</em>. Diana.
+                        <a href="https://librerialatina.co/wp-content/uploads/2024/04/HABITOS-ATOMICOS-JAMES-CLEAR.pdf" target="_blank" rel="noopener noreferrer" class="enlace-consulta" data-es="[Consultar]" data-en="[View]">[Consultar]</a>
+                    </li>
+                </ul>
             </div>
+        </section>
 
-            <!-- SECCIÓN AUTORA Y TUTOR -->
-            <section id="autor" class="tarjeta-modulo" style="margin-bottom: 30px; border-left: 5px solid #2f855a;">
-                <div style="margin-bottom: 15px;">
-                    <span style="background: #e6fffa; color: #2c7a7b; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600; display: inline-block;" data-es="Desarrollo y Dirección" data-en="Development & Direction">Desarrollo y Dirección</span>
-                </div>
-                
-                <h1 style="font-size: 24px; color: #1a202c; margin-top: 5px; margin-bottom: 10px;" 
-                    data-es="Créditos del Proyecto TimeWise" 
-                    data-en="TimeWise Project Credits">
-                    Créditos del Proyecto TimeWise
-                </h1>
-
-                <p style="color: #4a5568; line-height: 1.6; margin-bottom: 20px;" 
-                   data-es="Este sitio web multimedia interactivo fue diseñado y programado como parte de las entregas académicas del programa de Ingeniería Multimedia." 
-                   data-en="This interactive multimedia website was designed and programmed as part of the academic submissions for the Multimedia Engineering program.">
-                   Este sitio web multimedia interactivo fue diseñado y programado como parte de las entregas académicas del programa de Ingeniería Multimedia.
-                </p>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px;">
-                    <div style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #cbd5e0;">
-                        <h4 style="color: #2d3748; margin-top: 0;" data-es="👩‍💻 Estudiante / Desarrolladora" data-en="👩‍💻 Student / Developer">👩‍💻 Estudiante / Desarrolladora</h4>
-                        <p style="font-size: 15px; font-weight: 600; color: #2f855a; margin-bottom: 5px;">Leisly V. Suarez.</p>
-                        <p style="font-size: 13px; color: #718096; margin: 0;" data-es="Diseño UI/UX, maquetación web HTML/CSS, interactividad JavaScript y estructuración pedagógica." data-en="UI/UX design, HTML/CSS web layout, JavaScript interactivity, and pedagogical structuring.">Diseño UI/UX, maquetación web HTML/CSS, interactividad JavaScript y estructuración pedagógica.</p>
-                    </div>
-
-                    <div style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #cbd5e0;">
-                        <h4 style="color: #2d3748; margin-top: 0;" data-es="👨‍🏫 Tutor / Director del Curso" data-en="👨‍🏫 Course Tutor / Director">👨‍🏫 Tutor / Director del Curso</h4>
-                        <p style="font-size: 15px; font-weight: 600; color: #2f855a; margin-bottom: 5px;">Daniel Delgado.</p>
-                        <p style="font-size: 13px; color: #718096; margin: 0;" data-es="Acompañamiento, asesoría metodológica y evaluación de los entregables del curso." data-en="Guidance, methodological advice, and evaluation of course deliverables.">Acompañamiento, asesoría metodológica y evaluación de los entregables del curso.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SECCIÓN INSTITUCIÓN -->
-            <section id="institucion" class="tarjeta-modulo" style="margin-bottom: 30px; border-left: 5px solid #319795;">
-                <div style="margin-bottom: 15px;">
-                    <span style="background: #e6fffa; color: #2c7a7b; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600; display: inline-block;" data-es="Institución Educativa" data-en="Educational Institution">Institución Educativa</span>
-                </div>
-                
-                <h2 style="font-size: 24px; color: #1a202c; margin-top: 5px; margin-bottom: 10px;" 
-                    data-es="Universidad Nacional Abierta y a Distancia" 
-                    data-en="National Open and Distance University">
-                    Universidad Nacional Abierta y a Distancia
-                </h2>
-
-                <p style="color: #4a5568; line-height: 1.6; margin-bottom: 20px;" 
-                   data-es="Plataforma desarrollada bajo los lineamientos académicos de educación a distancia y uso de tecnologías de la información." 
-                   data-en="Platform developed under the academic guidelines of distance education and the use of information technologies.">
-                   Plataforma desarrollada bajo los lineamientos académicos de educación a distancia y uso de tecnologías de la información.
-                </p>
-
-                <div style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #cbd5e0;">
-                    <h4 style="color: #2d3748; margin-top: 0;">🏛️ UNAD - ECBTI</h4>
-                    <p style="font-size: 14px; color: #4a5568; margin-bottom: 5px;" data-es="Escuela de Ciencias Básicas, Tecnología e Ingeniería." data-en="School of Basic Sciences, Technology and Engineering.">Escuela de Ciencias Básicas, Tecnología e Ingeniería.</p>
-                    <p style="font-size: 14px; color: #4a5568; margin: 0;" data-es="Programa: Ingeniería Multimedia" data-en="Program: Multimedia Engineering">Programa: Ingeniería Multimedia.</p>
-                </div>
-            </section>
-
-            <!-- SECCIÓN RECURSOS Y MEDIOS -->
-            <section id="recursos" class="tarjeta-modulo" style="margin-bottom: 30px; border-left: 5px solid #2f855a;">
-                <div style="margin-bottom: 15px;">
-                    <span style="background: #e6fffa; color: #2c7a7b; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600; display: inline-block;" data-es="Recursos Multimedia" data-en="Multimedia Resources">Recursos Multimedia</span>
-                </div>
-                
-                <h2 style="font-size: 24px; color: #1a202c; margin-top: 5px; margin-bottom: 10px;" 
-                    data-es="Atribuciones y Material Gráfico" 
-                    data-en="Attributions and Graphic Material">
-                    Atribuciones y Material Gráfico
-                </h2>
-
-                <p style="color: #4a5568; line-height: 1.6; margin-bottom: 20px;" 
-                   data-es="Reconocimiento a las plataformas y librerías abiertas que facilitaron la construcción técnica y visual de este espacio web." 
-                   data-en="Acknowledgement to the platforms and open libraries that facilitated the technical and visual construction of this web space.">
-                   Reconocimiento a las plataformas y librerías abiertas que facilitaron la construcción técnica y visual de este espacio web.
-                </p>
-
-                <div style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #cbd5e0; word-break: break-word;">
-                    <ul style="margin: 0; padding-left: 20px; font-size: 14px; color: #4a5568; line-height: 1.8;">
-                        <li style="margin-bottom: 10px;" data-es="<strong>Fotografías:</strong> Banco de imágenes libre de derechos Unsplash." data-en="<strong>Photographs:</strong> Royalty-free image bank Unsplash."><strong>Fotografías:</strong> Banco de imágenes libre de derechos Unsplash.</li>
-                        <li style="margin-bottom: 10px;" data-es="<strong>Iconografía:</strong> Iconos nativos interactivos y símbolos Unicode compatibles." data-en="<strong>Iconography:</strong> Interactive native icons and compatible Unicode symbols."><strong>Iconografía:</strong> Iconos nativos interactivos y símbolos Unicode compatibles.</li>
-                        <li style="margin-bottom: 10px;" data-es="<strong>Diseño Web:</strong> Estilos adaptables basados en CSS puro (Grid y Flexbox)." data-en="<strong>Web Design:</strong> Adaptable styles based on pure CSS (Grid and Flexbox)."><strong>Diseño Web:</strong> Estilos adaptables basados en CSS puro (Grid y Flexbox).</li>
-                        <li style="margin-bottom: 10px;">
-                            <strong>Referencias Bibliográficas:</strong><br>
-                            • Covey, S. R. (2003). <em>Los 7 hábitos de la gente altamente efectiva</em>. Paidós. 
-                            <a href="https://www.colomos.ceti.mx/documentos/goe/los7HabitosGenteAltamenteEfectiva.pdf" target="_blank" style="color: #2f855a; text-decoration: none; font-weight: 600; margin-left: 5px;" data-es="[Enlace de consulta]" data-en="[Consult link]">[Enlace de consulta]</a><br>
-                            • Cirillo, F. (2018). <em>The Pomodoro Technique</em>. FC Garage. 
-                            <a href="https://books.google.co.ve/books?id=rinKDQAAQBAJ&printsec=frontcover" target="_blank" style="color: #2f855a; text-decoration: none; font-weight: 600; margin-left: 5px;" data-es="[Enlace de consulta]" data-en="[Consult link]">[Enlace de consulta]</a><br>
-                            • Maslach, C., & Leiter, M. P. (2016). Understanding the burnout experience. <em>World Psychiatry</em>. 
-                            <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4911784/" target="_blank" style="color: #2f855a; text-decoration: none; font-weight: 600; margin-left: 5px;" data-es="[Enlace de consulta]" data-en="[Consult link]">[Enlace de consulta]</a><br>
-                            • Clear, J. (2018). <em>Hábitos atómicos</em>. Diana. 
-                            <a href="https://librerialatina.co/wp-content/uploads/2024/04/HABITOS-ATOMICOS-JAMES-CLEAR.pdf" target="_blank" style="color: #2f855a; text-decoration: none; font-weight: 600; margin-left: 5px;" data-es="[Enlace de consulta]" data-en="[Consult link]">[Enlace de consulta]</a>
-                        </li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- NAVEGACIÓN INFERIOR -->
-            <div style="display: flex; justify-content: space-between; margin-top: 30px;">
-                <a href="modulo5.html" class="btn-principal" data-es="← Módulo 5" data-en="← Module 5">← Módulo 5</a>
-                <a href="index.html" class="btn-principal" data-es="Inicio →" data-en="Home →">Inicio →</a>
-            </div>
+        <!-- NAVEGACIÓN INFERIOR -->
+        <div class="navegacion-inferior revelar-scroll">
+            <a href="rutina.html" class="btn-principal" data-es="← Planificador" data-en="← Planner">← Planificador</a>
+            <a href="index.html" class="btn-principal" data-es="Inicio →" data-en="Home →">Inicio →</a>
         </div>
+
     </main>
 
     <!-- PIE DE PÁGINA -->
     <footer>
-        <p data-es="Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia" data-en="National Open and Distance University - UNAD | Multimedia Engineering">
+        <p style="margin: 0; font-size: 13.5px; font-weight: 600; color: var(--texto-secundario);"
+           data-es="Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia"
+           data-en="National Open and Distance University - UNAD | Multimedia Engineering">
             Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia
         </p>
     </footer>
 
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const elementos = document.querySelectorAll(".revelar-scroll");
+            const observador = new IntersectionObserver(
+                (entradas) => {
+                    entradas.forEach((entrada) => {
+                        if (entrada.isIntersecting) {
+                            entrada.target.classList.add("visible");
+                            observador.unobserve(entrada.target);
+                        }
+                    });
+                },
+                { threshold: 0.12 }
+            );
+
+            elementos.forEach((el) => observador.observe(el));
+        });
+    </script>
     <script src="script.js"></script>
 </body>
 </html>
