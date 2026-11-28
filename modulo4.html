@@ -6,19 +6,423 @@
     <title>Módulo 4: Bienestar | TimeWise</title>
     <link rel="stylesheet" href="estilos.css">
     <style>
-        /* Estilo adaptable para evitar recortes en celulares y tablets */
-        .layout-responsive {
-            display: grid;
-            grid-template-columns: 260px 1fr;
-            gap: 30px;
-            align-items: start;
+        :root {
+            --fondo-claro: #ffffff;
+            --fondo-suave: #f5f5f7;
+            --cuadro-color: linear-gradient(180deg, #f2f9f5 0%, #fffaf0 100%);
+            --separador-color: linear-gradient(135deg, #eef7f2 0%, #f8faf3 50%, #fef7e6 100%);
+            --texto-principal: #1d1d1f;
+            --texto-secundario: #6e6e73;
+            --borde-sutil: #e5e5ea;
+            --borde-cuadro: #e2ebe5;
+            --acento-verde: #1f6f54;
+            --acento-verde-claro: #e2f1ea;
+            --acento-ambar: #c97306;
+            --acento-ambar-claro: #fef0c7;
         }
-        @media (max-width: 900px) {
-            .layout-responsive {
-                grid-template-columns: 1fr !important;
+
+        body {
+            background: var(--fondo-claro);
+            color: var(--texto-principal);
+            margin: 0;
+        }
+
+        .contenedor-modulo {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 28px 24px 72px 24px;
+            box-sizing: border-box;
+        }
+
+        .volver-inicio {
+            display: inline-block;
+            color: var(--acento-verde);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .volver-inicio:hover {
+            text-decoration: underline;
+        }
+
+        /* Cuadro de color suave envolviendo el título del módulo */
+        .cuadro-titulo-modulo {
+            background: var(--cuadro-color);
+            border: 1px solid var(--borde-cuadro);
+            border-radius: 26px;
+            padding: 36px 32px;
+            margin-bottom: 38px;
+            box-shadow: 0 16px 36px -24px rgba(29, 29, 31, 0.2);
+        }
+
+        .etiqueta-leccion {
+            background: var(--acento-ambar-claro);
+            color: var(--acento-ambar);
+            font-size: 11.5px;
+            padding: 4px 12px;
+            border-radius: 980px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .cuadro-titulo-modulo h1 {
+            font-size: clamp(1.85rem, 4vw, 2.75rem);
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+            margin: 0 0 12px 0;
+            color: var(--texto-principal);
+            max-width: 760px;
+        }
+
+        .cuadro-titulo-modulo > p {
+            margin: 0 0 22px 0;
+            font-size: 16px;
+            line-height: 1.55;
+            color: var(--texto-secundario);
+            max-width: 680px;
+        }
+
+        .enlaces-rapidos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .enlace-pildora {
+            background: #ffffff;
+            color: var(--texto-principal);
+            border: 1px solid var(--borde-cuadro);
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 980px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .enlace-pildora:hover {
+            background: #f3f7f4;
+        }
+
+        /* Lecciones limpias a ancho completo */
+        .seccion-leccion {
+            padding-bottom: 36px;
+            border-bottom: 1px solid var(--borde-sutil);
+            margin-bottom: 36px;
+        }
+
+        .seccion-leccion h2 {
+            font-size: clamp(1.5rem, 2.9vw, 2.05rem);
+            letter-spacing: -0.02em;
+            color: var(--texto-principal);
+            margin: 0 0 10px 0;
+            line-height: 1.15;
+        }
+
+        .seccion-leccion > p {
+            color: var(--texto-secundario);
+            font-size: 15.5px;
+            line-height: 1.6;
+            margin: 0 0 22px 0;
+            max-width: 720px;
+        }
+
+        .imagen-subtema {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 22px;
+            display: block;
+            margin-bottom: 22px;
+            box-shadow: 0 16px 36px -22px rgba(0, 0, 0, 0.2);
+        }
+
+        .grid-tarjetas-doble {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .ficha-interactiva {
+            background: var(--fondo-suave);
+            padding: 22px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: transform 0.24s ease, background-color 0.24s ease;
+        }
+
+        .ficha-interactiva:hover {
+            transform: translateY(-3px);
+            background: #ededf0;
+        }
+
+        .ficha-interactiva h4 {
+            color: var(--texto-principal);
+            margin: 0 0 8px 0;
+            font-size: 1.02rem;
+        }
+
+        .ficha-interactiva > p:first-of-type {
+            font-size: 14px;
+            color: var(--texto-secundario);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .accion-ficha {
+            font-size: 12.5px;
+            color: var(--acento-verde);
+            font-weight: 700;
+            margin: 12px 0 0 0;
+        }
+
+        .detalle-oculto {
+            display: none;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #d8d8de;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--texto-principal);
+        }
+
+        /* Bloques interactivos con el degradado suave */
+        .bloque-reto {
+            background: var(--separador-color);
+            border: 1px solid var(--borde-cuadro);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 36px;
+        }
+
+        .bloque-reto h3 {
+            color: var(--texto-principal);
+            margin: 0 0 8px 0;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+        }
+
+        .bloque-reto > p {
+            font-size: 14.5px;
+            color: var(--texto-secundario);
+            margin: 0 0 18px 0;
+            line-height: 1.55;
+            max-width: 680px;
+        }
+
+        .fila-chequeo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 14px;
+        }
+
+        .pildora-estado {
+            background: #ffffff;
+            color: var(--texto-principal);
+            border: 1px solid var(--borde-cuadro);
+            padding: 6px 13px;
+            border-radius: 980px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pildora-estado:hover,
+        .pildora-estado.activa {
+            background: var(--acento-verde-claro);
+            color: var(--acento-verde);
+            border-color: var(--acento-verde);
+        }
+
+        .select-limpio {
+            padding: 10px 14px;
+            border: 1px solid var(--borde-cuadro);
+            border-radius: 12px;
+            font-size: 14px;
+            background: #ffffff;
+            color: var(--texto-principal);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .btn-accion-verde {
+            background: var(--acento-verde);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 980px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            align-self: flex-start;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-accion-verde:hover {
+            transform: scale(1.02);
+            opacity: 0.95;
+        }
+
+        .btn-duracion-pausa {
+            background: #ffffff;
+            color: var(--texto-principal);
+            border: 1px solid var(--borde-cuadro);
+            padding: 8px 16px;
+            border-radius: 980px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-duracion-pausa:hover,
+        .btn-duracion-pausa.activa {
+            background: var(--acento-verde);
+            color: #ffffff;
+            border-color: var(--acento-verde);
+        }
+
+        .pildora-paso {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--fondo-suave);
+            color: var(--texto-principal);
+            border: 1px solid var(--borde-sutil);
+            padding: 6px 12px;
+            margin: 6px 6px 0 0;
+            border-radius: 980px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pildora-paso.listo {
+            background: var(--acento-verde-claro);
+            color: var(--acento-verde);
+            border-color: var(--borde-cuadro);
+        }
+
+        .resultado-reto {
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: 1px solid var(--borde-cuadro);
+            font-size: 14px;
+            color: var(--texto-principal);
+            display: none;
+            margin-top: 16px;
+            line-height: 1.55;
+        }
+
+        .panel-temporizador {
+            background: #ffffff;
+            padding: 28px 20px;
+            border-radius: 18px;
+            border: 1px solid var(--borde-cuadro);
+            text-align: center;
+        }
+
+        .display-reloj {
+            font-size: clamp(2.2rem, 6vw, 3rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--texto-principal);
+            margin-bottom: 8px;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .guia-respiracion {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--acento-verde);
+            margin-bottom: 16px;
+            min-height: 20px;
+        }
+
+        .aviso-fin-pausa {
+            display: none;
+            margin-top: 14px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--acento-verde);
+        }
+
+        .btn-control-neutro {
+            background: var(--fondo-suave);
+            color: var(--texto-principal);
+            border: 1px solid var(--borde-sutil);
+            padding: 10px 18px;
+            border-radius: 980px;
+            font-weight: 600;
+            font-size: 13.5px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-control-neutro:hover {
+            background: #ededf0;
+        }
+
+        .navegacion-inferior {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .revelar-scroll {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .revelar-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background: var(--separador-color);
+            border-top: 1px solid var(--borde-cuadro);
+            padding: 22px 16px;
+            text-align: center;
+        }
+
+        @media (max-width: 680px) {
+            .grid-tarjetas-doble {
+                grid-template-columns: 1fr;
             }
-            .sidebar-modulo {
-                display: none !important; /* Oculta el índice lateral en móviles para ganar espacio */
+
+            .contenedor-modulo {
+                padding: 20px 16px 56px 16px;
+            }
+
+            .cuadro-titulo-modulo,
+            .bloque-reto {
+                padding: 24px 18px;
+                border-radius: 22px;
+            }
+
+            .imagen-subtema {
+                max-height: 220px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .revelar-scroll,
+            .ficha-interactiva {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
             }
         }
     </style>
@@ -40,14 +444,14 @@
                 <span class="enlace-desplegable" data-es="Módulos ▾" data-en="Modules ▾">Módulos ▾</span>
                 <div class="contenido-desplegable">
                     <a href="modulo1.html" data-es="Módulo 1: Fundamentos" data-en="Module 1: Fundamentals">Módulo 1: Fundamentos</a>
-                    <a href="modulo2.html" data-es="Módulo 2: Técnicas" data-en="Module 2: Techniques">Module 2: Techniques</a>
-                    <a href="modulo3.html" data-es="Módulo 3: Herramientas" data-en="Module 3: Tools">Module 3: Tools</a>
-                    <a href="modulo4.html" data-es="Módulo 4: Bienestar" data-en="Module 4: Wellness">Module 4: Wellness</a>
-                    <a href="modulo5.html" data-es="Módulo 5: Hábitos" data-en="Module 5: Habits">Module 5: Habits</a>
+                    <a href="modulo2.html" data-es="Módulo 2: Técnicas" data-en="Module 2: Techniques">Módulo 2: Técnicas</a>
+                    <a href="modulo3.html" data-es="Módulo 3: Herramientas" data-en="Module 3: Tools">Módulo 3: Tools</a>
+                    <a href="modulo4.html" data-es="Módulo 4: Bienestar" data-en="Module 4: Wellness">Módulo 4: Bienestar</a>
+                    <a href="modulo5.html" data-es="Módulo 5: Hábitos" data-en="Module 5: Habits">Módulo 5: Habits</a>
                 </div>
             </div>
 
-            <a href="rutina.html" data-es="Planificador" data-en="Planner">Planner</a>
+            <a href="rutina.html" data-es="Planificador" data-en="Planner">Planificador</a>
             <a href="creditos.html" data-es="Créditos" data-en="Credits">Créditos</a>
         </nav>
 
@@ -57,277 +461,342 @@
         </div>
     </header>
 
-    <!-- CONTENIDO PRINCIPAL CON DISEÑO ADAPTABLE -->
-    <main class="contenedor-principal layout-responsive">
-        
-        <!-- BARRA LATERAL / ÍNDICE DEL MÓDULO (Se oculta automáticamente en móviles) -->
-        <aside class="sidebar-modulo" style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; position: sticky; top: 90px; height: fit-content;">
-            <h4 style="color: #2f855a; margin-top: 0; margin-bottom: 15px; font-size: 16px; border-bottom: 2px solid #e6fffa; padding-bottom: 8px;" data-es="Contenido Módulo 4" data-en="Module 4 Contents">Contenido Módulo 4</h4>
-            <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px;">
-                <li style="margin-bottom: 12px;"><a href="#subtema1" style="color: #4a5568; text-decoration: none; display: block; padding: 6px 10px; border-radius: 6px; background: #f8fafc;" data-es="4.1 Gestión del Estrés" data-en="4.1 Stress Management">📌 4.1 Gestión del Estrés</a></li>
-                <li style="margin-bottom: 12px;"><a href="#subtema2" style="color: #4a5568; text-decoration: none; display: block; padding: 6px 10px; border-radius: 6px; background: #f8fafc;" data-es="4.2 Descanso y Pausas" data-en="4.2 Rest and Breaks">🌿 4.2 Descanso y Pausas</a></li>
-                <li style="margin-bottom: 8px;"><a href="#ejercicio-bienestar" style="color: #2f855a; text-decoration: none; display: block; padding: 6px 10px; border-radius: 6px; background: #e6fffa; font-weight: 600;" data-es="⚙️ Reto: Pausa Activa" data-en="⚙️ Challenge: Active Break">⚙️ Reto: Pausa Activa</a></li>
-                <li><a href="#temporizador-descanso" style="color: #2f855a; text-decoration: none; display: block; padding: 6px 10px; border-radius: 6px; background: #e6fffa; font-weight: 600;" data-es="⏱️ Temporizador Pausa" data-en="⏱️ Break Timer">⏱️ Temporizador Pausa</a></li>
-            </ul>
-        </aside>
+    <!-- CONTENIDO PRINCIPAL A ANCHO COMPLETO -->
+    <main class="contenedor-modulo">
 
-        <!-- SECCIÓN CENTRAL DE CONTENIDOS -->
-        <div>
-            <!-- ENLACE DE RETORNO AL INICIO -->
-            <div style="margin-bottom: 20px;">
-                <a href="index.html" style="color: #2f855a; text-decoration: none; font-weight: 600; font-size: 14px;" data-es="← Volver al inicio" data-en="← Back to home">← Volver al inicio</a>
+        <a href="index.html" class="volver-inicio" data-es="← Volver al inicio" data-en="← Back to home">← Volver al inicio</a>
+
+        <!-- TÍTULO DEL MÓDULO DENTRO DEL CUADRO DE COLOR SUAVE -->
+        <section class="cuadro-titulo-modulo">
+            <span class="etiqueta-leccion" data-es="Módulo 04" data-en="Module 04">Módulo 04</span>
+            <h1 data-es="Bienestar, Pausas y Recuperación" data-en="Wellbeing, Breaks and Recovery">
+                Bienestar, Pausas y Recuperación
+            </h1>
+            <p data-es="Cuida tu energía mental, respira entre bloques de trabajo y protege tu descanso para sostener el ritmo sin agotarte." data-en="Care for your mental energy, breathe between work blocks, and protect your rest to keep a steady pace without burning out.">
+                Cuida tu energía mental, respira entre bloques de trabajo y protege tu descanso para sostener el ritmo sin agotarte.
+            </p>
+
+            <div class="enlaces-rapidos">
+                <a href="#subtema1" class="enlace-pildora" data-es="4.1 Gestión del Estrés" data-en="4.1 Stress Management">4.1 Gestión del Estrés</a>
+                <a href="#subtema2" class="enlace-pildora" data-es="4.2 Descanso y Sueño" data-en="4.2 Rest and Sleep">4.2 Descanso y Sueño</a>
+                <a href="#ejercicio-bienestar" class="enlace-pildora" data-es="Pausa Activa ›" data-en="Active Break ›">Pausa Activa ›</a>
+                <a href="#temporizador-descanso" class="enlace-pildora" data-es="Temporizador ›" data-en="Timer ›">Temporizador ›</a>
+            </div>
+        </section>
+
+        <!-- SUBTEMA 4.1 -->
+        <section id="subtema1" class="seccion-leccion revelar-scroll">
+            <span class="etiqueta-leccion" data-es="Lección 4.1" data-en="Lesson 4.1">Lección 4.1</span>
+            
+            <h2 data-es="Gestión del estrés y prevención del agotamiento" 
+                data-en="Stress management and burnout prevention">
+                Gestión del estrés y prevención del agotamiento
+            </h2>
+
+            <p data-es="Reconoce las señales de saturación a tiempo y haz pausas breves que ayuden a bajar la tensión antes de que el cansancio te pase factura." 
+               data-en="Spot signs of overload early and take short breaks that ease tension before fatigue builds up.">
+               Reconoce las señales de saturación a tiempo y haz pausas breves que ayuden a bajar la tensión antes de que el cansancio te pase factura.
+            </p>
+
+            <img class="imagen-subtema" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1000&q=80" alt="Bienestar y calma mental">
+
+            <div class="grid-tarjetas-doble">
+                <div onclick="desplegarDetalle('detalleMod4_1')" class="ficha-interactiva">
+                    <h4 data-es="🧠 Carga Mental y Límites" data-en="🧠 Mental Load & Limits">🧠 Carga Mental y Límites</h4>
+                    <p data-es="Identifica señales tempranas de fatiga mental y saturación." data-en="Spot early signs of mental fatigue and overload.">Identifica señales tempranas de fatiga mental y saturación.</p>
+                    <p class="accion-ficha" data-es="Ver consejo ›" data-en="See tip ›">Ver consejo ›</p>
+                    
+                    <div id="detalleMod4_1" class="detalle-oculto">
+                        <strong data-es="Tip:" data-en="Tip:">Tip:</strong> 
+                        <span data-es="Poner límites realistas a lo que cabe en un día cuida tu enfoque y evita trabajar siempre al límite." data-en="Setting realistic limits on what fits in a day protects your focus and keeps you from running on empty.">Poner límites realistas a lo que cabe en un día cuida tu enfoque y evita trabajar siempre al límite.</span>
+                    </div>
+                </div>
+
+                <div onclick="desplegarDetalle('detalleMod4_2')" class="ficha-interactiva">
+                    <h4 data-es="🌬️ Pausas de Respiración" data-en="🌬️ Breathing Breaks">🌬️ Pausas de Respiración</h4>
+                    <p data-es="Respiraciones pausadas para bajar el ritmo en pocos minutos." data-en="Steady breathing to slow down in just a few minutes.">Respiraciones pausadas para bajar el ritmo en pocos minutos.</p>
+                    <p class="accion-ficha" data-es="Ver consejo ›" data-en="See tip ›">Ver consejo ›</p>
+                    
+                    <div id="detalleMod4_2" class="detalle-oculto">
+                        <strong data-es="Tip:" data-en="Tip:">Tip:</strong> 
+                        <span data-es="Haz unos ciclos lentos inhalando y exhalando antes de empezar una tarea exigente o al terminar un bloque." data-en="Take a few slow inhales and exhales before starting a demanding task or finishing a block.">Haz unos ciclos lentos inhalando y exhalando antes de empezar una tarea exigente o al terminar un bloque.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBTEMA 4.2 -->
+        <section id="subtema2" class="seccion-leccion revelar-scroll">
+            <span class="etiqueta-leccion" data-es="Lección 4.2" data-en="Lesson 4.2">Lección 4.2</span>
+            
+            <h2 data-es="Higiene del sueño y recuperación física" 
+                data-en="Sleep hygiene and physical recovery">
+                Higiene del sueño y recuperación física
+            </h2>
+
+            <p data-es="El descanso nocturno y el movimiento suave sostienen tu memoria, tu ánimo y tu claridad para el día siguiente." 
+               data-en="Nighttime rest and gentle movement support your memory, mood, and clarity for the next day.">
+               El descanso nocturno y el movimiento suave sostienen tu memoria, tu ánimo y tu claridad para el día siguiente.
+            </p>
+
+            <img class="imagen-subtema" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=80" alt="Descanso y recuperación">
+
+            <div class="grid-tarjetas-doble">
+                <div onclick="desplegarDetalle('detalleMod4_3')" class="ficha-interactiva">
+                    <h4 data-es="🌙 Desconexión Nocturna" data-en="🌙 Nighttime Disconnection">🌙 Desconexión Nocturna</h4>
+                    <p data-es="Baja el ritmo de pantallas antes de dormir para facilitar el sueño." data-en="Wind down screen time before bed to make falling asleep easier.">Baja el ritmo de pantallas antes de dormir para facilitar el sueño.</p>
+                    <p class="accion-ficha" data-es="Ver consejo ›" data-en="See tip ›">Ver consejo ›</p>
+                    
+                    <div id="detalleMod4_3" class="detalle-oculto">
+                        <strong data-es="Tip:" data-en="Tip:">Tip:</strong> 
+                        <span data-es="Dejar pendientes y pantallas a un lado un rato antes de acostarte ayuda a que tu mente baje revoluciones." data-en="Setting tasks and screens aside a little before bed helps your mind wind down.">Dejar pendientes y pantallas a un lado un rato antes de acostarte ayuda a que tu mente baje revoluciones.</span>
+                    </div>
+                </div>
+
+                <div onclick="desplegarDetalle('detalleMod4_4')" class="ficha-interactiva">
+                    <h4 data-es="💤 Ritmo de Descanso" data-en="💤 Rest Rhythm">💤 Ritmo de Descanso</h4>
+                    <p data-es="Mantén horarios regulares de sueño y pausas para recuperar energía." data-en="Keep steady sleep hours and breaks to recover energy.">Mantén horarios regulares de sueño y pausas para recuperar energía.</p>
+                    <p class="accion-ficha" data-es="Ver consejo ›" data-en="See tip ›">Ver consejo ›</p>
+                    
+                    <div id="detalleMod4_4" class="detalle-oculto">
+                        <strong data-es="Tip:" data-en="Tip:">Tip:</strong> 
+                        <span data-es="Dormir con regularidad mejora tu capacidad para resolver problemas y concentrarte sin depender de madrugadas." data-en="Sleeping regularly improves problem-solving and focus without relying on all-nighters.">Dormir con regularidad mejora tu capacidad para resolver problemas y concentrarte sin depender de madrugadas.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EJERCICIO 1: GENERADOR DE PAUSA ACTIVA -->
+        <section id="ejercicio-bienestar" class="bloque-reto revelar-scroll">
+            <span class="etiqueta-leccion" data-es="Ejercicio Práctico" data-en="Practical Exercise">Ejercicio Práctico</span>
+            <h3 data-es="Generador de Pausa Activa" data-en="Active Break Generator">Generador de Pausa Activa</h3>
+            <p data-es="Toca cómo te sientes para sugerir una pausa o elige la duración directamente y marca cada paso." data-en="Tap how you feel to suggest a break or pick the duration directly and check off each step.">Toca cómo te sientes para sugerir una pausa o elige la duración directamente y marca cada paso.</p>
+
+            <div class="fila-chequeo">
+                <span style="font-size: 12.5px; font-weight: 700; color: var(--texto-secundario);" data-es="¿Cómo estás hoy?" data-en="How do you feel?">¿Cómo estás hoy?</span>
+                <button type="button" id="estado-tension" onclick="sugerirPausaPorEstado('tension', '5min', 300)" class="pildora-estado" data-es="Con tensión" data-en="Tense">Con tensión</button>
+                <button type="button" id="estado-foco" onclick="sugerirPausaPorEstado('foco', '15min', 900)" class="pildora-estado" data-es="Sin foco" data-en="Unfocused">Sin foco</button>
+                <button type="button" id="estado-cansada" onclick="sugerirPausaPorEstado('cansad@', '30min', 900)" class="pildora-estado" data-es="Cansad@" data-en="Tired">Cansad@</button>
+            </div>
+            
+            <div style="display: flex; gap: 12px; flex-direction: column;">
+                <label for="select-tiempo-pausa" style="font-size: 14px; font-weight: 600; color: var(--texto-principal);" data-es="Tiempo disponible para pausa:" data-en="Available time for break:">Tiempo disponible para pausa:</label>
+                <select id="select-tiempo-pausa" class="select-limpio">
+                    <option value="5min" data-es="5 minutos (Respiración y estiramiento breve)" data-en="5 minutes (Breathing and quick stretch)">5 minutos (Respiración y estiramiento breve)</option>
+                    <option value="15min" data-es="15 minutos (Desconexión de pantalla y caminata)" data-en="15 minutes (Screen break and short walk)">15 minutos (Desconexión de pantalla y caminata)</option>
+                    <option value="30min" data-es="30 minutos (Hidratación, refrigerio y cambio de aire)" data-en="30 minutes (Hydration, light snack, and fresh air)">30 minutos (Hidratación, refrigerio y cambio de aire)</option>
+                </select>
+                <button onclick="generarPausaActiva()" class="btn-accion-verde" data-es="Generar Pausa" data-en="Generate Break">Generar Pausa</button>
             </div>
 
-            <!-- SECCIÓN DE PROGRESO Y GAMIFICACIÓN EN MÓDULO -->
-            <section style="background: #f4f6f9; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 30px; text-align: left; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-                    <h4 style="margin: 0; color: #2d3748; font-size: 1.1rem;" data-es="📊 Tu Progreso en TimeWise" data-en="📊 Your Progress in TimeWise">📊 Tu Progreso en TimeWise</h4>
-                    <div>
-                        <span id="progress-text" style="font-size: 13px; font-weight: 600; color: #3182ce; margin-right: 10px;">Módulos completados: 1 de 5 (20%)</span>
-                        <button onclick="reiniciarProgreso()" style="background: #e53e3e; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px;" data-es="Reiniciar" data-en="Reset">Reiniciar</button>
-                    </div>
-                </div>
-                
-                <div style="background: #e2e8f0; border-radius: 6px; height: 10px; width: 100%; overflow: hidden; margin-bottom: 12px;">
-                    <div id="progress-bar-fill" style="background: #3182ce; height: 100%; width: 20%; border-radius: 6px; transition: width 0.4s ease;"></div>
-                </div>
+            <div id="resultado-pausa" class="resultado-reto"></div>
+        </section>
 
-                <div class="badges-wrapper" style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <span style="background: #e2e8f0; color: #718096; padding: 4px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">🏆 Iniciado</span>
-                    <span style="background: #e2e8f0; color: #718096; padding: 4px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">⏱️ Maestro Pomodoro</span>
-                    <span style="background: #e2e8f0; color: #718096; padding: 4px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">🎯 Planificador Pro</span>
-                </div>
-
-                <!-- Mensaje de felicitaciones oculto hasta completar el 100% -->
-                <div id="mensaje-felicitaciones" style="display: none; background: #c6f6d5; color: #22543d; padding: 8px 12px; border-radius: 6px; font-weight: 600; margin-top: 10px; text-align: center; font-size: 13px;"></div>
-            </section>
-
-            <!-- SUBTEMA 4.1 CON TARJETAS INTERACTIVAS -->
-            <section id="subtema1" class="tarjeta-modulo" style="margin-bottom: 30px; border-left: 5px solid #2f855a;">
-                <div style="margin-bottom: 15px;">
-                    <span style="background: #e6fffa; color: #2c7a7b; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600; display: inline-block;" data-es="Lección 4.1" data-en="Subtopic 4.1">Bloque 4.1</span>
-                </div>
-                
-                <h1 style="font-size: 24px; color: #1a202c; margin-top: 5px; margin-bottom: 10px;" 
-                    data-es="Gestión del estrés y prevención del burnout académico" 
-                    data-en="Stress management and academic burnout prevention">
-                    Gestión del estrés y prevención del burnout académico
-                </h1>
-
-                <p style="color: #4a5568; line-height: 1.6; margin-bottom: 20px;" 
-                   data-es="Identifica las señales tempranas de saturación mental durante las semanas de alta exigencia universitaria. Implementa estrategias de equilibrio emocional para proteger tu motivación y creatividad." 
-                   data-en="Identify early signs of mental saturation during weeks of high university demand. Implement emotional balance strategies to protect your motivation and creativity.">
-                   Identifica las señales tempranas de saturación mental durante las semanas de alta exigencia universitaria. Implementa estrategias de equilibrio emocional para proteger tu motivación y creatividad.
-                </p>
-
-                <!-- IMAGEN ILUSTRATIVA SUBTEMA 4.1 -->
-                <div style="margin-bottom: 25px; text-align: center;">
-                    <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=80" alt="Bienestar y calma mental" style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-                </div>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 20px;">
-                    <div onclick="desplegarDetalle('detalleMod4_1')" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #cbd5e0; cursor: pointer; transition: border-color 0.2s;">
-                        <h4 style="color: #2d3748; margin-top: 0;" data-es="🧠 Carga Mental y Límites" data-en="🧠 Mental Load & Limits">🧠 Carga Mental y Límites</h4>
-                        <p style="font-size: 14px; color: #4a5568;" data-es="Identifica los síntomas tempranos de fatiga cognitiva y saturación." data-en="Identify early symptoms of cognitive fatigue and saturation.">Identifica los síntomas tempranos de fatiga cognitiva y saturación.</p>
-                        <p style="font-size: 12px; color: #2f855a; font-weight: 600; margin-top: 10px;" data-es="👉 Haz clic para saber más" data-en="👉 Click to know more">👉 Haz clic para saber más</p>
-                        
-                        <div id="detalleMod4_1" style="display: none; margin-top: 15px; padding-top: 10px; border-top: 1px dashed #cbd5e0; font-size: 13px; color: #2f855a;">
-                            <strong data-es="💡 Saber más (Tip de Bienestar):" data-en="💡 Learn more (Wellness Tip):">💡 Saber más (Tip de Bienestar):</strong> 
-                            <span data-es="Aprender a decir 'no' a sobrecargas innecesarias protege tu creatividad a largo plazo en carreras exigentes." data-en="Learning to say 'no' to unnecessary overloads protects your long-term creativity in demanding majors.">Aprender a decir "no" a sobrecargas innecesarias protege tu creatividad a largo plazo en carreras exigentes.</span>
-                        </div>
-                    </div>
-
-                    <div onclick="desplegarDetalle('detalleMod4_2')" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #cbd5e0; cursor: pointer; transition: border-color 0.2s;">
-                        <h4 style="color: #2d3748; margin-top: 0;" data-es="🌬️ Pausas de Respiración" data-en="🌬️ Breathing Breaks">🌬️ Pausas de Respiración</h4>
-                        <p style="font-size: 14px; color: #4a5568;" data-es="Ejercicios breves de respiración consciente para reducir la ansiedad." data-en="Short conscious breathing exercises to reduce anxiety.">Ejercicios breves de respiración consciente para reducir la ansiedad.</p>
-                        <p style="font-size: 12px; color: #2f855a; font-weight: 600; margin-top: 10px;" data-es="👉 Haz clic para saber más" data-en="👉 Click to know more">👉 Haz clic para saber más</p>
-                        
-                        <div id="detalleMod4_2" style="display: none; margin-top: 15px; padding-top: 10px; border-top: 1px dashed #cbd5e0; font-size: 13px; color: #2f855a;">
-                            <strong data-es="💡 Saber más (Tip de Bienestar):" data-en="💡 Learn more (Wellness Tip):">💡 Saber más (Tip de Bienestar):</strong> 
-                            <span data-es="Realiza ciclos de respiración profunda (inhalar en 4s, sostener 4s, exhalar en 4s) antes de iniciar tareas complejas." data-en="Perform deep breathing cycles (inhale for 4s, hold for 4s, exhale for 4s) before starting complex tasks.">Realiza ciclos de respiración profunda (inhalar en 4s, sostener 4s, exhalar en 4s) antes de iniciar tareas complejas.</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- SUBTEMA 4.2 CON TARJETAS INTERACTIVAS -->
-            <section id="subtema2" class="tarjeta-modulo" style="margin-bottom: 30px; border-left: 5px solid #319795;">
-                <div style="margin-bottom: 15px;">
-                    <span style="background: #e6fffa; color: #2c7a7b; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600; display: inline-block;" data-es="Lección 4.2" data-en="Subtopic 4.2">Bloque 4.2</span>
-                </div>
-                
-                <h2 style="font-size: 24px; color: #1a202c; margin-top: 5px; margin-bottom: 10px;" 
-                    data-es="Higiene del sueño y recuperación física" 
-                    data-en="Sleep hygiene and physical recovery">
-                    Higiene del sueño y recuperación física
-                </h2>
-
-                <p style="color: #4a5568; line-height: 1.6; margin-bottom: 20px;" 
-                   data-es="Comprende la relación directa entre el descanso nocturno adecuado y la consolidación de la memoria a largo plazo. Optimiza tus horas de sueño para rendir al máximo en tus proyectos." 
-                   data-en="Understand the direct relationship between adequate nighttime rest and long-term memory consolidation. Optimize your sleeping hours to perform at your best in your projects.">
-                   Comprende la relación directa entre el descanso nocturno adecuado y la consolidación de la memoria a largo plazo. Optimiza tus horas de sueño para rendir al máximo en tus proyectos.
-                </p>
-
-                <!-- IMAGEN ILUSTRATIVA SUBTEMA 4.2 -->
-                <div style="margin-bottom: 25px; text-align: center;">
-                    <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=900&q=80" alt="Estudiante descansando y durmiendo plácidamente" style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-                </div>
-
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; margin-top: 20px;">
-                    <div onclick="desplegarDetalle('detalleMod4_3')" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #cbd5e0; cursor: pointer; transition: border-color 0.2s;">
-                        <h4 style="color: #2d3748; margin-top: 0;" data-es="🌙 Desconexión Nocturna" data-en="🌙 Nighttime Disconnection">🌙 Desconexión Nocturna</h4>
-                        <p style="font-size: 14px; color: #4a5568;" data-es="Evita pantallas y luces azules al menos 45 minutos antes de dormir." data-en="Avoid screens and blue light at least 45 minutes before sleep.">Evita pantallas y luces azules al menos 45 minutos antes de dormir.</p>
-                        <p style="font-size: 12px; color: #2f855a; font-weight: 600; margin-top: 10px;" data-es="👉 Haz clic para saber más" data-en="👉 Click to know more">👉 Haz clic para saber más</p>
-                        
-                        <div id="detalleMod4_3" style="display: none; margin-top: 15px; padding-top: 10px; border-top: 1px dashed #cbd5e0; font-size: 13px; color: #2f855a;">
-                            <strong data-es="💡 Saber más (Clave):" data-en="💡 Learn more (Key):">💡 Saber más (Clave):</strong> 
-                            <span data-es="Un sueño de calidad mejora directamente la capacidad de resolución de problemas lógicos y diseño gráfico." data-en="Quality sleep directly improves logical problem-solving and graphic design capabilities.">Un sueño de calidad mejora directamente la capacidad de resolución de problemas lógicos y diseño gráfico.</span>
-                        </div>
-                    </div>
-
-                    <div onclick="desplegarDetalle('detalleMod4_4')" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #cbd5e0; cursor: pointer; transition: border-color 0.2s;">
-                        <h4 style="color: #2d3748; margin-top: 0;" data-es="💤 Ciclos de Descanso" data-en="💤 Rest Cycles">💤 Ciclos de Descanso</h4>
-                        <p style="font-size: 14px; color: #4a5568;" data-es="Respeta bloques de sueño de 7 a 8 horas para fijar los aprendizajes." data-en="Respect sleep blocks of 7 to 8 hours to anchor learnings.">Respeta bloques de sueño de 7 a 8 horas para fijar los aprendizajes.</p>
-                        <p style="font-size: 12px; color: #2f855a; font-weight: 600; margin-top: 10px;" data-es="👉 Haz clic para saber más" data-en="👉 Click to know more">👉 Haz clic para saber más</p>
-                        
-                        <div id="detalleMod4_4" style="display: none; margin-top: 15px; padding-top: 10px; border-top: 1px dashed #cbd5e0; font-size: 13px; color: #2f855a;">
-                            <strong data-es="💡 Saber más (Clave):" data-en="💡 Learn more (Key):">💡 Saber más (Clave):</strong> 
-                            <span data-es="Durante el sueño profundo, el cerebro procesa y archiva la información técnica adquirida durante el día." data-en="During deep sleep, the brain processes and archives technical information acquired during the day.">Durante el sueño profundo, el cerebro procesa y archiva la información técnica adquirida durante el día.</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- EJERCICIO 1: GENERADOR DE PAUSA ACTIVA -->
-            <section id="ejercicio-bienestar" class="tarjeta-modulo" style="background: #f7fafc; border: 1px solid #e2e8f0; border-top: 5px solid #2f855a; padding: 25px; border-radius: 12px; margin-bottom: 30px;">
-                <h3 style="color: #2f855a; margin-top: 0; margin-bottom: 10px;" data-es="⚙️ Ejercicio Práctico: Generador de Pausa Activa" data-en="⚙️ Practical Exercise: Active Break Generator">⚙️ Ejercicio Práctico: Generador de Pausa Activa</h3>
-                <p style="font-size: 14px; color: #4a5568; margin-bottom: 20px;" data-es="Selecciona cuánto tiempo tienes disponible para recargar energía mental antes de seguir con tus deberes académicos." data-en="Select how much time you have available to recharge mental energy before continuing with your academic duties.">Selecciona cuánto tiempo tienes disponible para recargar energía mental antes de seguir con tus deberes académicos.</p>
-                
-                <div style="display: flex; gap: 10px; flex-direction: column; margin-bottom: 15px;">
-                    <label style="font-size: 14px; font-weight: 600; color: #2d3748;" data-es="Tiempo disponible para pausa:" data-en="Available time for break:">Tiempo disponible para pausa:</label>
-                    <select id="select-tiempo-pausa" style="padding: 10px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; width: 100%; box-sizing: border-box;">
-                        <option value="5min" data-es="5 minutos (Respiración y estiramiento express)" data-en="5 minutes (Breathing and express stretching)">5 minutos (Respiración y estiramiento express)</option>
-                        <option value="15min" data-es="15 minutos (Desconexión visual y caminata corta)" data-en="15 minutes (Visual disconnection and short walk)">15 minutos (Desconexión visual y caminata corta)</option>
-                        <option value="30min" data-es="30 minutos (Recuperación física e hidratación)" data-en="30 minutes (Physical recovery and hydration)">30 minutos (Recuperación física e hidratación)</option>
-                    </select>
-                    <button onclick="generarPausaActiva()" style="background: #2f855a; color: white; border: none; padding: 9px 18px; border-radius: 6px; font-weight: 600; cursor: pointer; align-self: flex-start;" data-es="Iniciar Pausa Recomendada" data-en="Start Recommended Break">Iniciar Pausa Recomendada</button>
-                </div>
-
-                <div id="resultado-pausa" style="background: white; padding: 15px; border-radius: 8px; border: 1px dashed #cbd5e0; font-size: 14px; color: #4a5568; display: none;">
-                    <!-- Resultado dinámico -->
-                </div>
-            </section>
-
-            <!-- EJERCICIO 2: TEMPORIZADOR DE DESCANSO INTERACTIVO -->
-            <section id="temporizador-descanso" class="tarjeta-modulo" style="background: #f7fafc; border: 1px solid #e2e8f0; border-top: 5px solid #319795; padding: 25px; border-radius: 12px; margin-bottom: 30px;">
-                <h3 style="color: #319795; margin-top: 0; margin-bottom: 10px;" data-es="⏱️ Herramienta Interactiva: Temporizador de Pausa" data-en="⏱️ Interactive Tool: Break Timer">⏱️ Herramienta Interactiva: Temporizador de Pausa</h3>
-                <p style="font-size: 14px; color: #4a5568; margin-bottom: 20px;" data-es="Configura un temporizador rápido en pantalla para desconectar de tus deberes por unos minutos sin perder el control del tiempo." data-en="Set a quick screen timer to disconnect from your duties for a few minutes without losing track of time.">Configura un temporizador rápido en pantalla para desconectar de tus deberes por unos minutos sin perder el control del tiempo.</p>
-                
-                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;">
-                    <button onclick="configurarTemporizador(300)" style="background: #319795; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer;" data-es="5 Minutos" data-en="5 Minutes">5 Minutos</button>
-                    <button onclick="configurarTemporizador(600)" style="background: #319795; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer;" data-es="10 Minutos" data-en="10 Minutes">10 Minutos</button>
-                    <button onclick="configurarTemporizador(900)" style="background: #319795; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer;" data-es="15 Minutos" data-en="15 Minutes">15 Minutos</button>
-                </div>
-
-                <div style="background: white; padding: 25px; border-radius: 10px; border: 1px solid #cbd5e0; text-align: center;">
-                    <div id="display-tiempo" style="font-size: 42px; font-weight: bold; color: #2d3748; margin-bottom: 15px;">05:00</div>
-                    <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-                        <button onclick="iniciarTemporizador()" style="background: #2f855a; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer;" data-es="▶️ Iniciar" data-en="▶️ Start">▶️ Iniciar</button>
-                        <button onclick="pausarTemporizador()" style="background: #dd6b20; color: white; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer;" data-es="⏸️ Pausar" data-en="⏸️ Pause">⏸️ Pausar</button>
-                        <button onclick="reiniciarTemporizador()" style="background: #e2e8f0; color: #4a5568; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 600; cursor: pointer;" data-es="🔄 Reiniciar" data-en="🔄 Reset">🔄 Reiniciar</button>
-                    </div>
-                </div>
-            </section>
-
-            <!-- NAVEGACIÓN INFERIOR -->
-            <div style="display: flex; justify-content: space-between; margin-top: 30px; flex-wrap: wrap; gap: 10px;">
-                <a href="modulo3.html" class="btn-principal" data-es="← Módulo 3" data-en="← Module 3">← Módulo 3</a>
-                <a href="modulo5.html" class="btn-principal" data-es="Módulo 5 →" data-en="Module 5 →">Módulo 5 →</a>
+        <!-- EJERCICIO 2: TEMPORIZADOR DE DESCANSO INTERACTIVO -->
+        <section id="temporizador-descanso" class="bloque-reto revelar-scroll">
+            <span class="etiqueta-leccion" data-es="Herramienta Interactiva" data-en="Interactive Tool">Herramienta Interactiva</span>
+            <h3 data-es="Temporizador de Pausa" data-en="Break Timer">Temporizador de Pausa</h3>
+            <p data-es="Selecciona una duración y usa el reloj para desconectar unos minutos sin perder la noción del tiempo." data-en="Pick a duration and use the timer to step away for a few minutes without losing track of time.">Selecciona una duración y usa el reloj para desconectar unos minutos sin perder la noción del tiempo.</p>
+            
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;">
+                <button type="button" id="btn-pausa-300" onclick="configurarTemporizador(300)" class="btn-duracion-pausa activa" data-es="5 min" data-en="5 min">5 min</button>
+                <button type="button" id="btn-pausa-600" onclick="configurarTemporizador(600)" class="btn-duracion-pausa" data-es="10 min" data-en="10 min">10 min</button>
+                <button type="button" id="btn-pausa-900" onclick="configurarTemporizador(900)" class="btn-duracion-pausa" data-es="15 min" data-en="15 min">15 min</button>
             </div>
+
+            <div class="panel-temporizador">
+                <div id="display-tiempo" class="display-reloj">05:00</div>
+                <div id="guia-respiracion" class="guia-respiracion">4s inhalar · 4s sostener · 4s exhalar</div>
+                <div style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                    <button type="button" onclick="iniciarTemporizador()" class="btn-accion-verde" data-es="Iniciar" data-en="Start">Iniciar</button>
+                    <button type="button" onclick="pausarTemporizador()" class="btn-control-neutro" data-es="Pausar" data-en="Pause">Pausar</button>
+                    <button type="button" onclick="reiniciarTemporizador()" class="btn-control-neutro" data-es="Reiniciar" data-en="Reset">Reiniciar</button>
+                </div>
+                <div id="aviso-fin-pausa" class="aviso-fin-pausa"></div>
+            </div>
+        </section>
+
+        <!-- NAVEGACIÓN INFERIOR -->
+        <div class="navegacion-inferior revelar-scroll">
+            <a href="modulo3.html" class="btn-principal" data-es="← Módulo 3" data-en="← Module 3">← Módulo 3</a>
+            <a href="modulo5.html" class="btn-principal" data-es="Módulo 5 →" data-en="Module 5 →">Módulo 5 →</a>
         </div>
+
     </main>
 
     <!-- PIE DE PÁGINA -->
     <footer>
-        <p data-es="Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia" data-en="National Open and Distance University - UNAD | Multimedia Engineering">
+        <p style="margin: 0; font-size: 13.5px; font-weight: 600; color: var(--texto-secundario);"
+           data-es="Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia"
+           data-en="National Open and Distance University - UNAD | Multimedia Engineering">
             Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia
         </p>
     </footer>
 
-    <!-- SCRIPT DE INTERACTIVIDAD ESPECÍFICO -->
     <script>
-        function desplegarDetalle(id) {
-            const elemento = document.getElementById(id);
-            if (!elemento) return;
-            if (elemento.style.display === "none" || elemento.style.display === "") {
-                elemento.style.display = "block";
-            } else {
-                elemento.style.display = "none";
+        let pausaActivaEstado = null;
+        let estadoSeleccionado = null;
+
+        const rutinasPausa = {
+            "5min": {
+                es: {
+                    titulo: "Pausa de 5 minutos",
+                    pasos: ["Respirar pausado", "Estirar hombros y cuello", "Mirar lejos de la pantalla"]
+                },
+                en: {
+                    titulo: "5-minute break",
+                    pasos: ["Breathe steadily", "Stretch shoulders and neck", "Look away from the screen"]
+                }
+            },
+            "15min": {
+                es: {
+                    titulo: "Pausa de 15 minutos",
+                    pasos: ["Levantarse de la silla", "Caminar un poco", "Tomar agua"]
+                },
+                en: {
+                    titulo: "15-minute break",
+                    pasos: ["Stand up from your chair", "Take a short walk", "Drink water"]
+                }
+            },
+            "30min": {
+                es: {
+                    titulo: "Pausa de 30 minutos",
+                    pasos: ["Comer algo ligero", "Cambiar de espacio", "Desconectar de pendientes"]
+                },
+                en: {
+                    titulo: "30-minute break",
+                    pasos: ["Have a light snack", "Change your space", "Step away from tasks"]
+                }
             }
+        };
+
+        function obtenerIdiomaModulo4() {
+            if (document.documentElement.lang === 'en') return 'en';
+            return localStorage.getItem('idiomaTimeWise') || 'es';
+        }
+
+        function sugerirPausaPorEstado(estado, valorSelect, segundosReloj) {
+            estadoSeleccionado = estado;
+            ['tension', 'foco', 'cansada'].forEach((idEstado) => {
+                const btn = document.getElementById(`estado-${idEstado}`);
+                if (btn) btn.classList.toggle('activa', idEstado === estado);
+            });
+
+            const selectEl = document.getElementById('select-tiempo-pausa');
+            if (selectEl) selectEl.value = valorSelect;
+            configurarTemporizador(segundosReloj);
+        }
+
+        function renderizarPausaActiva() {
+            const contenedor = document.getElementById('resultado-pausa');
+            if (!pausaActivaEstado || !contenedor) return;
+
+            const idioma = obtenerIdiomaModulo4();
+            const datos = rutinasPausa[pausaActivaEstado.duracion][idioma];
+            const completados = pausaActivaEstado.completados;
+
+            const botones = datos.pasos.map((paso, idx) => {
+                const listo = completados[idx];
+                return `<button type="button" onclick="alternarPasoPausa(${idx})" class="pildora-paso ${listo ? 'listo' : ''}">${listo ? '✓' : '○'} ${paso}</button>`;
+            }).join('');
+
+            const contador = idioma === 'en'
+                ? `Done: ${completados.filter(Boolean).length}/${datos.pasos.length}`
+                : `Hechos: ${completados.filter(Boolean).length}/${datos.pasos.length}`;
+
+            contenedor.innerHTML = `<div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:4px;">` +
+                `<strong style="color: var(--acento-verde);">${datos.titulo}</strong>` +
+                `<span style="font-size:12.5px; font-weight:700; color:var(--texto-secundario);">${contador}</span></div>` +
+                `<div>${botones}</div>`;
+        }
+
+        function alternarPasoPausa(indice) {
+            if (!pausaActivaEstado) return;
+            pausaActivaEstado.completados[indice] = !pausaActivaEstado.completados[indice];
+            renderizarPausaActiva();
         }
 
         function generarPausaActiva() {
-            let tiempo = document.getElementById('select-tiempo-pausa').value;
-            let contenedor = document.getElementById('resultado-pausa');
-            if (!contenedor) return;
+            const duracion = document.getElementById('select-tiempo-pausa').value;
+            pausaActivaEstado = {
+                duracion,
+                completados: [false, false, false]
+            };
+            const contenedor = document.getElementById('resultado-pausa');
             contenedor.style.display = 'block';
-            const idiomaActual = localStorage.getItem('idiomaTimeWise') || 'es';
+            renderizarPausaActiva();
+        }
 
-            if (tiempo === '5min') {
-                contenedor.innerHTML = idiomaActual === 'en'
-                    ? `<strong style="color: #2f855a;">🌿 5-Minute Routine:</strong><br>` +
-                      `1. Perform 3 deep diaphragmatic breathing cycles.<br>` +
-                      `2. Stretch your arms upward and relax your shoulders and neck.<br>` +
-                      `3. Apply the 20-20-20 rule: look at a point 20 feet away for 20 seconds to rest your eyes from the screen.`
-                    : `<strong style="color: #2f855a;">🌿 Rutina de 5 Minutos:</strong><br>` +
-                      `1. Realiza 3 ciclos de respiración diafragmática profunda.<br>` +
-                      `2. Estira los brazos hacia arriba y relaja hombros y cuello.<br>` +
-                      `3. Aplica la regla 20-20-20: mira un punto a 20 pies de distancia durante 20 segundos para relajar la vista de la pantalla.`;
-            } else if (tiempo === '15min') {
-                contenedor.innerHTML = idiomaActual === 'en'
-                    ? `<strong style="color: #2f855a;">🌿 15-Minute Routine:</strong><br>` +
-                      `1. Stand up from your chair and step away completely from screens.<br>` +
-                      `2. Walk around your space or stretch your legs and lower back.<br>` +
-                      `3. Drink a glass of fresh water to rehydrate your body and clear your mind.`
-                    : `<strong style="color: #2f855a;">🌿 Rutina de 15 Minutos:</strong><br>` +
-                      `1. Levántate de la silla y aléjate por completo de las pantallas.<br>` +
-                      `2. Camina por tu espacio o haz estiramientos de piernas y espalda baja.<br>` +
-                      `3. Bebe un vaso de agua fresca para rehidratar el cuerpo y despejar la mente.`;
+        // Temporizador de descanso
+        let duracionBasePausa = 300;
+        let tiempoRestantePausa = 300;
+        let temporizadorIntervaloPausa = null;
+        let enEjecucionPausa = false;
+        let pausaCompletada = false;
+
+        function actualizarGuiaRespiracion() {
+            const guia = document.getElementById('guia-respiracion');
+            if (!guia) return;
+            const idioma = obtenerIdiomaModulo4();
+            if (duracionBasePausa === 300) {
+                guia.textContent = idioma === 'en'
+                    ? "4s inhale · 4s hold · 4s exhale"
+                    : "4s inhalar · 4s sostener · 4s exhalar";
             } else {
-                contenedor.innerHTML = idiomaActual === 'en'
-                    ? `<strong style="color: #2f855a;">🌿 30-Minute Routine:</strong><br>` +
-                      `1. Have a light, healthy snack free of processed sugars.<br>` +
-                      `2. Take a brief walk outdoors or change your physical environment.<br>` +
-                      `3. Allow your mind to rest from academic pending tasks before your next creative block.`
-                    : `<strong style="color: #2f855a;">🌿 Rutina de 30 Minutos:</strong><br>` +
-                      `1. Toma un refrigerio ligero y saludable libre de azúcares procesados.<br>` +
-                      `2. Realiza una caminata breve al aire libre o cambia de ambiente físico.<br>` +
-                      `3. Permite que tu mente descanse de pendientes académicos antes del siguiente bloque creativo.`;
+                guia.textContent = "";
             }
         }
 
-        // Lógica del Temporizador de Descanso
-        let tiempoRestantePausa = 300; 
-        let temporizadorIntervaloPausa = null;
-        let enEjecucionPausa = false;
+        function actualizarAvisoFinPausa() {
+            const aviso = document.getElementById('aviso-fin-pausa');
+            if (!aviso) return;
+            if (!pausaCompletada) {
+                aviso.style.display = 'none';
+                aviso.textContent = '';
+                return;
+            }
+            const idioma = obtenerIdiomaModulo4();
+            aviso.style.display = 'block';
+            aviso.textContent = idioma === 'en'
+                ? "Break complete — ready to return at your own pace."
+                : "Pausa lista — puedes retomar con calma.";
+        }
+
+        function marcarBotonDuracion(segundos) {
+            [300, 600, 900].forEach((seg) => {
+                const btn = document.getElementById(`btn-pausa-${seg}`);
+                if (btn) btn.classList.toggle('activa', seg === segundos);
+            });
+        }
 
         function actualizarDisplayPausa() {
-            let minutos = Math.floor(tiempoRestantePausa / 60);
-            let segundos = tiempoRestantePausa % 60;
-            let displayMin = minutos < 10 ? '0' + minutos : minutos;
-            let displaySeg = segundos < 10 ? '0' + segundos : segundos;
-            let displayEl = document.getElementById('display-tiempo');
-            if (displayEl) displayEl.innerText = `${displayMin}:${displaySeg}`;
+            const minutos = Math.floor(tiempoRestantePausa / 60);
+            const segundos = tiempoRestantePausa % 60;
+            const displayMin = minutos < 10 ? '0' + minutos : String(minutos);
+            const displaySeg = segundos < 10 ? '0' + segundos : String(segundos);
+            const displayEl = document.getElementById('display-tiempo');
+            if (displayEl) displayEl.textContent = `${displayMin}:${displaySeg}`;
         }
 
         function configurarTemporizador(segundos) {
             pausarTemporizador();
+            pausaCompletada = false;
+            actualizarAvisoFinPausa();
+            duracionBasePausa = segundos;
             tiempoRestantePausa = segundos;
+            marcarBotonDuracion(segundos);
+            actualizarGuiaRespiracion();
             actualizarDisplayPausa();
         }
 
         function iniciarTemporizador() {
             if (enEjecucionPausa) return;
+            if (tiempoRestantePausa <= 0) {
+                tiempoRestantePausa = duracionBasePausa;
+                actualizarDisplayPausa();
+            }
+            pausaCompletada = false;
+            actualizarAvisoFinPausa();
             enEjecucionPausa = true;
             temporizadorIntervaloPausa = setInterval(() => {
                 if (tiempoRestantePausa > 0) {
@@ -335,8 +804,8 @@
                     actualizarDisplayPausa();
                 } else {
                     pausarTemporizador();
-                    const idiomaActual = localStorage.getItem('idiomaTimeWise') || 'es';
-                    alert(idiomaActual === 'en' ? "Break time completed! It's time to return to your projects with energy." : "¡Tiempo de pausa cumplido! Es momento de regresar con energía a tus proyectos.");
+                    pausaCompletada = true;
+                    actualizarAvisoFinPausa();
                 }
             }, 1000);
         }
@@ -344,13 +813,52 @@
         function pausarTemporizador() {
             enEjecucionPausa = false;
             clearInterval(temporizadorIntervaloPausa);
+            temporizadorIntervaloPausa = null;
         }
 
         function reiniciarTemporizador() {
             pausarTemporizador();
-            tiempoRestantePausa = 300;
+            pausaCompletada = false;
+            actualizarAvisoFinPausa();
+            tiempoRestantePausa = duracionBasePausa;
             actualizarDisplayPausa();
         }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            actualizarGuiaRespiracion();
+
+            const btnEn = document.querySelector(".selector-idioma button[onclick*=\"'en'\"]");
+            const btnEs = document.querySelector(".selector-idioma button[onclick*=\"'es'\"]");
+            if (btnEn) {
+                btnEn.addEventListener("click", () => setTimeout(() => {
+                    renderizarPausaActiva();
+                    actualizarGuiaRespiracion();
+                    actualizarAvisoFinPausa();
+                }, 0));
+            }
+            if (btnEs) {
+                btnEs.addEventListener("click", () => setTimeout(() => {
+                    renderizarPausaActiva();
+                    actualizarGuiaRespiracion();
+                    actualizarAvisoFinPausa();
+                }, 0));
+            }
+
+            const elementos = document.querySelectorAll(".revelar-scroll");
+            const observador = new IntersectionObserver(
+                (entradas) => {
+                    entradas.forEach((entrada) => {
+                        if (entrada.isIntersecting) {
+                            entrada.target.classList.add("visible");
+                            observador.unobserve(entrada.target);
+                        }
+                    });
+                },
+                { threshold: 0.12 }
+            );
+
+            elementos.forEach((el) => observador.observe(el));
+        });
     </script>
     <script src="script.js"></script>
     <script>registrarModuloVisto(4);</script>
