@@ -5,13 +5,434 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TimeWise | Bienestar y Gestión del Tiempo - UNAD</title>
     <link rel="stylesheet" href="estilos.css">
+    <style>
+        :root {
+            --fondo-claro: #fcfdfb;
+            --fondo-suave: #f3f7f4;
+            --fondo-ambar: #fff8e7;
+            --texto-principal: #1d1d1f;
+            --texto-secundario: #57595e;
+            --borde-sutil: #e2e8e4;
+            --borde-ambar: #f4d38c;
+            --acento-verde: #1f6f54;
+            --acento-verde-claro: #e2f1ea;
+            --acento-ambar: #c97306;
+            --acento-ambar-claro: #fef0c7;
+        }
+
+        body {
+            background: var(--fondo-claro);
+            color: var(--texto-principal);
+            margin: 0;
+        }
+
+        /* Refuerzo de alineación y separación del menú superior */
+        .encabezado {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .navegacion {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .navegacion a,
+        .enlace-desplegable {
+            padding: 6px 4px;
+            white-space: nowrap;
+        }
+
+        .selector-idioma {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .pagina-iphone {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px 80px 24px;
+            box-sizing: border-box;
+        }
+
+        /* Hero limpio con toque cálido de bienestar */
+        .hero-iphone {
+            text-align: center;
+            padding: 60px 24px 44px 24px;
+            margin-top: 18px;
+            border-radius: 28px;
+            background: linear-gradient(180deg, #f2f9f5 0%, #fffaf0 100%);
+            border: 1px solid var(--borde-sutil);
+        }
+
+        .subtitulo-superior {
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--acento-ambar);
+            background: var(--acento-ambar-claro);
+            border: 1px solid var(--borde-ambar);
+            padding: 5px 14px;
+            border-radius: 980px;
+            margin-bottom: 14px;
+            display: inline-block;
+        }
+
+        .titulo-grande {
+            font-size: clamp(2.1rem, 4.8vw, 3.45rem);
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+            font-weight: 700;
+            color: var(--texto-principal);
+            margin: 0 auto 16px auto;
+            max-width: 780px;
+        }
+
+        .bajada-limpia {
+            font-size: clamp(1.02rem, 1.9vw, 1.22rem);
+            line-height: 1.55;
+            color: var(--texto-secundario);
+            margin: 0 auto 26px auto;
+            max-width: 620px;
+        }
+
+        .acciones-iphone {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 38px;
+        }
+
+        .btn-pildora-primario {
+            background: var(--acento-verde);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 12px 24px;
+            border-radius: 980px;
+            font-size: 15px;
+            font-weight: 600;
+            box-shadow: 0 8px 18px -8px rgba(31, 111, 84, 0.45);
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-pildora-primario:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .enlace-limpio {
+            color: var(--acento-ambar);
+            background: #ffffff;
+            border: 1px solid var(--borde-ambar);
+            text-decoration: none;
+            font-size: 14.5px;
+            font-weight: 600;
+            padding: 10px 18px;
+            border-radius: 980px;
+            transition: background-color 0.2s ease;
+        }
+
+        .enlace-limpio:hover {
+            background: var(--fondo-ambar);
+        }
+
+        /* Imagen principal con movimiento suave al hacer scroll */
+        .vitrine-imagen {
+            border-radius: 22px;
+            overflow: hidden;
+            background: var(--fondo-suave);
+            max-height: 440px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 20px 45px -22px rgba(29, 29, 31, 0.2);
+        }
+
+        #imagen-hero-scroll {
+            width: 100%;
+            height: 440px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.25s ease-out;
+            will-change: transform;
+        }
+
+        /* Bloque interactivo con color cálido/verde suave */
+        .seccion-destacada-suave {
+            background: linear-gradient(135deg, #eef7f2 0%, #fef7e6 100%);
+            border: 1px solid var(--borde-sutil);
+            border-radius: 26px;
+            padding: 40px 28px;
+            margin: 56px 0;
+            text-align: center;
+        }
+
+        .seccion-destacada-suave h2 {
+            font-size: clamp(1.5rem, 3vw, 2.05rem);
+            letter-spacing: -0.02em;
+            margin: 0 0 8px 0;
+            color: var(--texto-principal);
+        }
+
+        .seccion-destacada-suave p {
+            color: var(--texto-secundario);
+            margin: 0 auto 22px auto;
+            max-width: 560px;
+            font-size: 15px;
+        }
+
+        .selector-modo {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 980px;
+            border: 1px solid var(--borde-sutil);
+        }
+
+        .btn-modo {
+            border: none;
+            background: transparent;
+            color: var(--texto-secundario);
+            padding: 9px 18px;
+            border-radius: 980px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-modo.activo {
+            background: var(--acento-verde);
+            color: #ffffff;
+        }
+
+        .resultado-modo {
+            margin-top: 20px;
+            font-size: 15px;
+            color: var(--texto-principal);
+            background: rgba(255, 255, 255, 0.78);
+            display: inline-block;
+            padding: 10px 18px;
+            border-radius: 980px;
+            border: 1px solid var(--borde-sutil);
+        }
+
+        .resultado-modo a {
+            color: var(--acento-ambar);
+            font-weight: 700;
+            text-decoration: none;
+            margin-left: 6px;
+        }
+
+        .resultado-modo a:hover {
+            text-decoration: underline;
+        }
+
+        /* Encabezado de módulos */
+        .encabezado-bloque {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+
+        .encabezado-bloque h2 {
+            font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+            letter-spacing: -0.02em;
+            margin: 0 0 8px 0;
+        }
+
+        .encabezado-bloque p {
+            color: var(--texto-secundario);
+            margin: 0;
+            font-size: 16px;
+        }
+
+        /* Tarjetas con imagen superior de bienestar y color equilibrado */
+        .grid-limpio {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .ficha-limpia {
+            background: #ffffff;
+            border: 1px solid var(--borde-sutil);
+            border-radius: 20px;
+            overflow: hidden;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 10px 26px -18px rgba(29, 29, 31, 0.22);
+            transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+
+        .ficha-limpia:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 34px -18px rgba(31, 111, 84, 0.25);
+            border-color: #b7d8c8;
+        }
+
+        .foto-ficha {
+            width: 100%;
+            height: 132px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cuerpo-ficha {
+            padding: 18px 20px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+
+        .fila-etiqueta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .badge-paso-verde {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--acento-verde);
+            background: var(--acento-verde-claro);
+            padding: 3px 10px;
+            border-radius: 980px;
+        }
+
+        .badge-paso-ambar {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--acento-ambar);
+            background: var(--acento-ambar-claro);
+            padding: 3px 10px;
+            border-radius: 980px;
+        }
+
+        .ficha-limpia h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.12rem;
+            color: var(--texto-principal);
+        }
+
+        .ficha-limpia p {
+            margin: 0;
+            font-size: 13.8px;
+            line-height: 1.5;
+            color: var(--texto-secundario);
+        }
+
+        .ver-mas {
+            margin-top: 16px;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--acento-verde);
+            display: inline-block;
+        }
+
+        /* Animación suave al hacer scroll */
+        .aparecer-scroll {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        .aparecer-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background: linear-gradient(90deg, #eef7f2 0%, #fff8e7 100%);
+            border-top: 1px solid var(--borde-sutil);
+            padding: 24px 16px;
+            text-align: center;
+        }
+
+        /* Tablet */
+        @media (max-width: 960px) {
+            .navegacion {
+                gap: 14px;
+            }
+
+            .grid-limpio {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            #imagen-hero-scroll,
+            .vitrine-imagen {
+                height: 340px;
+                max-height: 340px;
+            }
+        }
+
+        /* Celular */
+        @media (max-width: 720px) {
+            .navegacion {
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .pagina-iphone {
+                padding: 0 16px 64px 16px;
+            }
+
+            .hero-iphone {
+                padding: 36px 16px 28px 16px;
+            }
+
+            .grid-limpio {
+                grid-template-columns: 1fr;
+            }
+
+            .seccion-destacada-suave {
+                padding: 30px 16px;
+                margin: 40px 0;
+            }
+
+            .resultado-modo {
+                border-radius: 16px;
+            }
+
+            #imagen-hero-scroll,
+            .vitrine-imagen {
+                height: 230px;
+                max-height: 230px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .aparecer-scroll,
+            .ficha-limpia,
+            #imagen-hero-scroll {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
 <body>
 
     <!-- ENCABEZADO -->
     <header class="encabezado">
         <div class="logo">
-            🌿 TimeWise <span class="badge-bienestar">Bienestar UNAD</span>
+            🌿 TimeWise <span class="badge-bienestar" data-es="Bienestar UNAD" data-en="UNAD Well-being">Bienestar UNAD</span>
         </div>
         
         <!-- Botón Hamburguesa para Móviles -->
@@ -27,10 +448,10 @@
                 <span class="enlace-desplegable" data-es="Módulos ▾" data-en="Modules ▾">Módulos ▾</span>
                 <div class="contenido-desplegable">
                     <a href="modulo1.html" data-es="Módulo 1: Fundamentos" data-en="Module 1: Fundamentals">Módulo 1: Fundamentos</a>
-                    <a href="modulo2.html" data-es="Módulo 2: Técnicas" data-en="Module 2: Techniques">Module 2: Techniques</a>
-                    <a href="modulo3.html" data-es="Módulo 3: Herramientas" data-en="Module 3: Tools">Module 3: Tools</a>
-                    <a href="modulo4.html" data-es="Módulo 4: Bienestar" data-en="Module 4: Wellness">Module 4: Wellness</a>
-                    <a href="modulo5.html" data-es="Módulo 5: Hábitos" data-en="Module 5: Habits">Module 5: Habits</a>
+                    <a href="modulo2.html" data-es="Módulo 2: Técnicas" data-en="Module 2: Techniques">Módulo 2: Técnicas</a>
+                    <a href="modulo3.html" data-es="Módulo 3: Herramientas" data-en="Module 3: Tools">Módulo 3: Tools</a>
+                    <a href="modulo4.html" data-es="Módulo 4: Bienestar" data-en="Module 4: Wellness">Módulo 4: Wellness</a>
+                    <a href="modulo5.html" data-es="Módulo 5: Hábitos" data-en="Module 5: Habits">Módulo 5: Habits</a>
                 </div>
             </div>
 
@@ -45,124 +466,160 @@
     </header>
 
     <!-- CONTENIDO PRINCIPAL -->
-    <main class="contenedor-principal">
-        
-        <!-- SECCIÓN HERO CON IMAGEN DESTACADA -->
-        <section class="seccion-hero" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 40px; text-align: left; margin-bottom: 40px;">
-            
-            <!-- Columna de Texto -->
-            <div style="flex: 1; min-width: 280px;">
-                <span class="etiqueta-hero" data-es="🌱 Equilibrio Académico y Salud Mental" data-en="🌱 Academic Balance and Mental Health">🌱 Equilibrio Académico y Salud Mental</span>
-                <h1 data-es="Gestiona tu tiempo sin descuidar tu bienestar" data-en="Manage your time without neglecting your well-being" style="margin-top: 15px; margin-bottom: 15px;">Gestiona tu tiempo sin descuidar tu bienestar</h1>
-                <p data-es="Un espacio interactivo diseñado para ayudarte a organizar tus semanas universitarias, reducir la procrastinación y encontrar el balance perfecto entre el estudio y el descanso." data-en="An interactive space designed to help you organize your university weeks, reduce procrastination, and find the perfect balance between study and rest." style="margin-bottom: 25px; line-height: 1.6;">
-                    Un espacio interactivo diseñado para ayudarte a organizar tus semanas universitarias, reducir la procrastinación y encontrar el balance perfecto entre el estudio y el descanso.
-                </p>
-                <div class="botones-hero" style="display: flex; flex-wrap: wrap; gap: 10px;">
-                    <a href="modulo1.html" class="btn-principal" data-es="Explorar Módulos" data-en="Explore Modules">Explorar Módulos</a>
-                    <a href="rutina.html" class="btn-secundario" data-es="Planificador Diario" data-en="Daily Planner">Planificador Diario</a>
-                </div>
+    <main class="pagina-iphone">
+
+        <!-- HERO CON TONOS SUAVES DE BIENESTAR E IMAGEN PRINCIPAL -->
+        <section class="hero-iphone">
+            <span class="subtitulo-superior" data-es="Bienestar y organización estudiantil" data-en="Student well-being and organization">Bienestar y organización estudiantil</span>
+            <h1 class="titulo-grande" data-es="Tu tiempo, en orden. Tu mente, en calma." data-en="Your time, in order. Your mind, at ease.">Tu tiempo, en orden. Tu mente, en calma.</h1>
+            <p class="bajada-limpia" data-es="Organiza tus entregas y cuida tu descanso con herramientas sencillas diseñadas para la vida universitaria." data-en="Organize your assignments and protect your rest with simple tools made for university life.">Organiza tus entregas y cuida tu descanso con herramientas sencillas diseñadas para la vida universitaria.</p>
+
+            <div class="acciones-iphone">
+                <a href="modulo1.html" class="btn-pildora-primario" data-es="Comenzar" data-en="Get started">Comenzar</a>
+                <a href="rutina.html" class="enlace-limpio" data-es="Abrir planificador ›" data-en="Open planner ›">Abrir planificador ›</a>
             </div>
 
-            <!-- Columna de Imagen Llamativa -->
-            <div style="flex: 1; min-width: 280px; text-align: center;">
-                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=80" alt="Estudiantes universitarios colaborando y organizando su tiempo" style="width: 100%; max-height: 340px; object-fit: cover; border-radius: 14px; border: 1px solid #e2e8f0; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);">
+            <div class="vitrine-imagen">
+                <img id="imagen-hero-scroll" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80" alt="Estudiantes universitarios compartiendo y organizando su tiempo">
             </div>
-
         </section>
 
-        <!-- SECCIÓN DE PROGRESO Y GAMIFICACIÓN (Centrada y Compacta) -->
-        <section style="background: #f4f6f9; border: 1px solid #e2e8f0; border-radius: 12px; padding: 15px 20px; max-width: 700px; margin: 0 auto 30px auto; text-align: left; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.03);">
-            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 8px;">
-                <h4 style="margin: 0; color: #2d3748; font-size: 1rem;" data-es="📊 Tu Progreso en TimeWise" data-en="📊 Your Progress in TimeWise">📊 Tu Progreso en TimeWise</h4>
-                <div>
-                    <span id="progress-text" data-es="Módulos completados: 5 de 5 (100%)" data-en="Completed modules: 5 of 5 (100%)" style="font-size: 12px; font-weight: 600; color: #3182ce; margin-right: 10px;">Módulos completados: 5 de 5 (100%)</span>
-                    <button onclick="reiniciarProgreso()" style="background: #e53e3e; color: white; border: none; padding: 3px 8px; border-radius: 4px; cursor: pointer; font-size: 11px;" data-es="Reiniciar" data-en="Reset">Reiniciar</button>
-                </div>
-            </div>
-            
-            <div style="background: #e2e8f0; border-radius: 6px; height: 8px; width: 100%; overflow: hidden; margin-bottom: 10px;">
-                <div id="progress-bar-fill" style="background: #3182ce; height: 100%; width: 100%; border-radius: 6px; transition: width 0.4s ease;"></div>
+        <!-- BLOQUE INTERACTIVO DE BIENESTAR DIARIO -->
+        <section class="seccion-destacada-suave aparecer-scroll">
+            <h2 data-es="¿Qué necesitas hoy?" data-en="What do you need today?">¿Qué necesitas hoy?</h2>
+            <p data-es="Elige un enfoque rápido para ir directo a lo que te sirve ahora." data-en="Pick a quick focus to go straight to what helps you right now.">Elige un enfoque rápido para ir directo a lo que te sirve ahora.</p>
+
+            <div class="selector-modo">
+                <button type="button" class="btn-modo activo" onclick="elegirModo('foco', this)" data-es="Enfoque" data-en="Focus">Enfoque</button>
+                <button type="button" class="btn-modo" onclick="elegirModo('agenda', this)" data-es="Agenda" data-en="Schedule">Agenda</button>
+                <button type="button" class="btn-modo" onclick="elegirModo('pausa', this)" data-es="Descanso" data-en="Rest">Descanso</button>
             </div>
 
-            <div class="badges-wrapper" style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 5px;">
-                <span style="background: #e2e8f0; color: #718096; padding: 4px 10px; border-radius: 15px; font-size: 0.75rem; font-weight: 600;" data-es="🏆 Iniciado" data-en="🏆 Started">🏆 Iniciado</span>
-                <span style="background: #e2e8f0; color: #718096; padding: 4px 10px; border-radius: 15px; font-size: 0.75rem; font-weight: 600;" data-es="⏱️ Maestro Pomodoro" data-en="⏱️ Pomodoro Master">⏱️ Maestro Pomodoro</span>
-                <span style="background: #e2e8f0; color: #718096; padding: 4px 10px; border-radius: 15px; font-size: 0.75rem; font-weight: 600;" data-es="🎯 Planificador Pro" data-en="🎯 Pro Planner">🎯 Planificador Pro</span>
+            <div class="resultado-modo">
+                <span id="mensaje-modo"
+                      data-es="Trabaja en bloques cortos y prioriza tus pendientes."
+                      data-en="Work in short blocks and prioritize your tasks.">Trabaja en bloques cortos y prioriza tus pendientes.</span>
+                <a id="enlace-modo" href="modulo2.html"
+                   data-es="Explorar técnicas ›"
+                   data-en="Explore techniques ›">Explorar técnicas ›</a>
             </div>
-
-            <!-- Mensaje de felicitaciones oculto hasta completar el 100% -->
-            <div id="mensaje-felicitaciones" style="display: none; background: #c6f6d5; color: #22543d; padding: 8px 12px; border-radius: 6px; font-weight: 600; margin-top: 8px; text-align: center; font-size: 12px;"></div>
         </section>
 
-        <!-- MÓDULOS DE APRENDIZAJE -->
-        <section class="seccion-modulos">
-            <div class="titulo-seccion">
-                <h2 data-es="Ruta de Aprendizaje y Bienestar" data-en="Learning and Wellness Path">Ruta de Aprendizaje y Bienestar</h2>
-                <p data-es="Módulos interactivos enfocados en tu rendimiento y calidad de vida como estudiante." data-en="Interactive modules focused on your performance and quality of life as a student.">Módulos interactivos enfocados en tu rendimiento y calidad de vida como estudiante.</p>
+        <!-- MÓDULOS CON IMÁGENES DE BIENESTAR UNIVERSITARIO -->
+        <section>
+            <div class="encabezado-bloque aparecer-scroll">
+                <h2 data-es="Módulos de aprendizaje" data-en="Learning modules">Módulos de aprendizaje</h2>
+                <p data-es="Cinco pasos claros y un planificador diario para estudiar con equilibrio." data-en="Five clear steps and a daily planner to study with balance.">Cinco pasos claros y un planificador diario para estudiar con equilibrio.</p>
             </div>
 
-            <!-- CUADRICULA ADAPTABLE PARA EVITAR RECORTES EN MÓVILES -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; text-align: left;">
-                
+            <div class="grid-limpio">
                 <!-- Módulo 1 -->
-                <a href="modulo1.html" style="text-decoration: none; color: inherit;">
-                    <div class="tarjeta-modulo" style="height: 100%; box-sizing: border-box;">
-                        <div style="font-size: 24px; margin-bottom: 8px;">🌱</div>
-                        <h3 data-es="Módulo 1" data-en="Module 1">Módulo 1</h3>
-                        <p style="font-size: 14px; color: #4a5568; margin: 4px 0;" data-es="1. ¿Por qué gestionar el tiempo?" data-en="1. Why manage time?">1. ¿Por qué gestionar el tiempo?</p>
-                        <p style="font-size: 14px; color: #4a5568; margin: 4px 0;" data-es="2. Identificar distracciones" data-en="2. Identify distractions">2. Identificar distracciones</p>
-                    </div>
+                <a href="modulo1.html" class="aparecer-scroll" style="text-decoration: none; color: inherit;">
+                    <article class="ficha-limpia" style="height: 100%; box-sizing: border-box;">
+                        <img class="foto-ficha" src="https://images.unsplash.com/photo-1456324504439-367cee3b3c32?auto=format&fit=crop&w=800&q=80" alt="Cuaderno y notas de planificación estudiantil">
+                        <div class="cuerpo-ficha">
+                            <div>
+                                <div class="fila-etiqueta">
+                                    <span class="badge-paso-verde" data-es="Módulo 01" data-en="Module 01">Módulo 01</span>
+                                    <span>🌱</span>
+                                </div>
+                                <h3 data-es="Fundamentos" data-en="Fundamentals">Fundamentos</h3>
+                                <p data-es="Comprende cómo administras tu tiempo y detecta distracciones." data-en="Understand how you manage time and spot distractions.">Comprende cómo administras tu tiempo y detecta distracciones.</p>
+                            </div>
+                            <span class="ver-mas" data-es="Ver módulo ›" data-en="View module ›">Ver módulo ›</span>
+                        </div>
+                    </article>
                 </a>
 
                 <!-- Módulo 2 -->
-                <a href="modulo2.html" style="text-decoration: none; color: inherit;">
-                    <div class="tarjeta-modulo" style="height: 100%; box-sizing: border-box;">
-                        <div style="font-size: 24px; margin-bottom: 8px;">⏳</div>
-                        <h3 data-es="Módulo 2" data-en="Module 2">Módulo 2</h3>
-                        <p style="font-size: 14px; color: #4a5568; margin: 4px 0;" data-es="3. Técnica Pomodoro" data-en="3. Pomodoro Technique">3. Técnica Pomodoro</p>
-                        <p style="font-size: 14px; color: #4a5568; margin: 4px 0;" data-es="4. Matriz de Eisenhower" data-en="4. Eisenhower Matrix">4. Matriz de Eisenhower</p>
-                    </div>
+                <a href="modulo2.html" class="aparecer-scroll" style="text-decoration: none; color: inherit;">
+                    <article class="ficha-limpia" style="height: 100%; box-sizing: border-box;">
+                        <img class="foto-ficha" src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=800&q=80" alt="Lista de tareas y organización de prioridades">
+                        <div class="cuerpo-ficha">
+                            <div>
+                                <div class="fila-etiqueta">
+                                    <span class="badge-paso-ambar" data-es="Módulo 02" data-en="Module 02">Módulo 02</span>
+                                    <span>⏳</span>
+                                </div>
+                                <h3 data-es="Técnicas prácticas" data-en="Practical techniques">Técnicas prácticas</h3>
+                                <p data-es="Aplica Pomodoro y la Matriz de Eisenhower en tus tareas." data-en="Apply Pomodoro and the Eisenhower Matrix to your tasks.">Aplica Pomodoro y la Matriz de Eisenhower en tus tareas.</p>
+                            </div>
+                            <span class="ver-mas" data-es="Ver módulo ›" data-en="View module ›">Ver módulo ›</span>
+                        </div>
+                    </article>
                 </a>
 
                 <!-- Módulo 3 -->
-                <a href="modulo3.html" style="text-decoration: none; color: inherit;">
-                    <div class="tarjeta-modulo" style="height: 100%; box-sizing: border-box;">
-                        <div style="font-size: 24px; margin-bottom: 8px;">📱</div>
-                        <h3 data-es="Módulo 3" data-en="Module 3">Módulo 3</h3>
-                        <p style="font-size: 14px; color: #4a5568; margin: 4px 0;" data-es="5. Calendarios digitales" data-en="5. Digital calendars">5. Calendarios digitales</p>
-                        <p style="font-size: 14px; color: #4a5568; margin: 4px 0;" data-es="6. Notificaciones y enfoque" data-en="6. Notifications and focus">6. Notificaciones y enfoque</p>
-                    </div>
+                <a href="modulo3.html" class="aparecer-scroll" style="text-decoration: none; color: inherit;">
+                    <article class="ficha-limpia" style="height: 100%; box-sizing: border-box;">
+                        <img class="foto-ficha" src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="Estudiante trabajando concentrado con computador portátil">
+                        <div class="cuerpo-ficha">
+                            <div>
+                                <div class="fila-etiqueta">
+                                    <span class="badge-paso-verde" data-es="Módulo 03" data-en="Module 03">Módulo 03</span>
+                                    <span>📱</span>
+                                </div>
+                                <h3 data-es="Herramientas digitales" data-en="Digital tools">Herramientas digitales</h3>
+                                <p data-es="Usa calendarios y controla notificaciones sin perder el hilo." data-en="Use calendars and manage notifications without losing track.">Usa calendarios y controla notificaciones sin perder el hilo.</p>
+                            </div>
+                            <span class="ver-mas" data-es="Ver módulo ›" data-en="View module ›">Ver módulo ›</span>
+                        </div>
+                    </article>
                 </a>
 
                 <!-- Módulo 4 -->
-                <a href="modulo4.html" style="text-decoration: none; color: inherit;">
-                    <div class="tarjeta-modulo" style="height: 100%; box-sizing: border-box;">
-                        <div style="font-size: 24px; margin-bottom: 8px;">🍃</div>
-                        <h3 data-es="Módulo 4" data-en="Module 4">Módulo 4</h3>
-                        <p style="font-size: 14px; color: #4a5568; margin: 4px 0;" data-es="7. Descanso y sueño saludable" data-en="7. Rest and healthy sleep">7. Descanso y sueño saludable</p>
-                        <p style="font-size: 14px; color: #4a5568; margin: 4px 0;" data-es="8. Manejo del estrés académico" data-en="8. Academic stress management">8. Manejo del estrés académico</p>
-                    </div>
+                <a href="modulo4.html" class="aparecer-scroll" style="text-decoration: none; color: inherit;">
+                    <article class="ficha-limpia" style="height: 100%; box-sizing: border-box;">
+                        <img class="foto-ficha" src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=800&q=80" alt="Pausa consciente y bienestar mental">
+                        <div class="cuerpo-ficha">
+                            <div>
+                                <div class="fila-etiqueta">
+                                    <span class="badge-paso-ambar" data-es="Módulo 04" data-en="Module 04">Módulo 04</span>
+                                    <span>🍃</span>
+                                </div>
+                                <h3 data-es="Bienestar y descanso" data-en="Well-being and rest">Bienestar y descanso</h3>
+                                <p data-es="Cuida el sueño y reduce el estrés académico." data-en="Protect your sleep and reduce academic stress.">Cuida el sueño y reduce el estrés académico.</p>
+                            </div>
+                            <span class="ver-mas" data-es="Ver módulo ›" data-en="View module ›">Ver módulo ›</span>
+                        </div>
+                    </article>
                 </a>
 
                 <!-- Módulo 5 -->
-                <a href="modulo5.html" style="text-decoration: none; color: inherit;">
-                    <div class="tarjeta-modulo" style="height: 100%; box-sizing: border-box;">
-                        <div style="font-size: 24px; margin-bottom: 8px;">🎯</div>
-                        <h3 data-es="Módulo 5" data-en="Module 5">Módulo 5</h3>
-                        <p style="font-size: 14px; color: #4a5568; margin: 4px 0;" data-es="9. Hábitos sostenibles" data-en="9. Sustainable habits">9. Hábitos sostenibles</p>
-                        <p style="font-size: 14px; color: #4a5568; margin: 4px 0;" data-es="10. Evaluación y mejora" data-en="10. Evaluation and improvement">10. Evaluación y mejora</p>
-                    </div>
+                <a href="modulo5.html" class="aparecer-scroll" style="text-decoration: none; color: inherit;">
+                    <article class="ficha-limpia" style="height: 100%; box-sizing: border-box;">
+                        <img class="foto-ficha" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80" alt="Escritorio ordenado con café y libreta para hábitos">
+                        <div class="cuerpo-ficha">
+                            <div>
+                                <div class="fila-etiqueta">
+                                    <span class="badge-paso-verde" data-es="Módulo 05" data-en="Module 05">Módulo 05</span>
+                                    <span>🎯</span>
+                                </div>
+                                <h3 data-es="Hábitos sostenibles" data-en="Sustainable habits">Hábitos sostenibles</h3>
+                                <p data-es="Mantén constancia y revisa tu avance semana a semana." data-en="Stay consistent and review your progress week by week.">Mantén constancia y revisa tu avance semana a semana.</p>
+                            </div>
+                            <span class="ver-mas" data-es="Ver módulo ›" data-en="View module ›">Ver módulo ›</span>
+                        </div>
+                    </article>
                 </a>
 
-                <!-- Créditos -->
-                <a href="creditos.html" style="text-decoration: none; color: inherit;">
-                    <div class="tarjeta-modulo" style="height: 100%; box-sizing: border-box;">
-                        <div style="font-size: 24px; margin-bottom: 8px;">📌</div>
-                        <h3 data-es="Créditos y APA" data-en="Credits and APA">Créditos y APA</h3>
-                        <p style="font-size: 14px; color: #4a5568; margin: 4px 0;" data-es="Referencias bibliográficas" data-en="Bibliographic references">Referencias bibliográficas</p>
-                    </div>
+                <!-- Planificador Diario -->
+                <a href="rutina.html" class="aparecer-scroll" style="text-decoration: none; color: inherit;">
+                    <article class="ficha-limpia" style="height: 100%; box-sizing: border-box;">
+                        <img class="foto-ficha" src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=800&q=80" alt="Agenda semanal para planificar actividades y pausas">
+                        <div class="cuerpo-ficha">
+                            <div>
+                                <div class="fila-etiqueta">
+                                    <span class="badge-paso-ambar" data-es="Práctica" data-en="Practice">Práctica</span>
+                                    <span>🗓️</span>
+                                </div>
+                                <h3 data-es="Planificador diario" data-en="Daily planner">Planificador diario</h3>
+                                <p data-es="Distribuye tus horas de estudio y pausa en una rutina." data-en="Map out your study and break hours in a daily routine.">Distribuye tus horas de estudio y pausa en una rutina.</p>
+                            </div>
+                            <span class="ver-mas" data-es="Abrir ›" data-en="Open ›">Abrir ›</span>
+                        </div>
+                    </article>
                 </a>
-
             </div>
         </section>
 
@@ -170,10 +627,114 @@
 
     <!-- PIE DE PÁGINA -->
     <footer>
-        <p>Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia</p>
+        <p style="margin: 0; font-size: 13.5px; font-weight: 600; color: var(--texto-secundario);"
+           data-es="Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia"
+           data-en="National Open and Distance University - UNAD | Multimedia Engineering">
+            Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia
+        </p>
     </footer>
 
-    <!-- Asegúrate de que script.js esté al final de todo -->
+    <script>
+        const modos = {
+            foco: {
+                es: {
+                    texto: "Trabaja en bloques cortos y prioriza tus pendientes.",
+                    etiqueta: "Explorar técnicas ›"
+                },
+                en: {
+                    texto: "Work in short blocks and prioritize your tasks.",
+                    etiqueta: "Explore techniques ›"
+                },
+                href: "modulo2.html"
+            },
+            agenda: {
+                es: {
+                    texto: "Organiza fechas clave y reduce alertas innecesarias.",
+                    etiqueta: "Ver herramientas ›"
+                },
+                en: {
+                    texto: "Organize key dates and reduce unnecessary alerts.",
+                    etiqueta: "See tools ›"
+                },
+                href: "modulo3.html"
+            },
+            pausa: {
+                es: {
+                    texto: "Equilibra estudio y descanso para sostener tu energía.",
+                    etiqueta: "Ver bienestar ›"
+                },
+                en: {
+                    texto: "Balance study and rest to sustain your energy.",
+                    etiqueta: "See well-being ›"
+                },
+                href: "modulo4.html"
+            }
+        };
+
+        let modoActual = "foco";
+
+        function obtenerIdiomaActual() {
+            return document.documentElement.lang === "en" ? "en" : "es";
+        }
+
+        function aplicarIdiomaModo(idioma) {
+            const datos = modos[modoActual];
+            if (!datos) return;
+            const textoIdioma = datos[idioma] || datos.es;
+
+            const mensaje = document.getElementById("mensaje-modo");
+            const enlace = document.getElementById("enlace-modo");
+
+            if (mensaje) {
+                mensaje.dataset.es = datos.es.texto;
+                mensaje.dataset.en = datos.en.texto;
+                mensaje.textContent = textoIdioma.texto;
+            }
+            if (enlace) {
+                enlace.dataset.es = datos.es.etiqueta;
+                enlace.dataset.en = datos.en.etiqueta;
+                enlace.textContent = textoIdioma.etiqueta;
+                enlace.href = datos.href;
+            }
+        }
+
+        function elegirModo(clave, boton) {
+            modoActual = clave;
+            document.querySelectorAll(".btn-modo").forEach((b) => b.classList.remove("activo"));
+            if (boton) boton.classList.add("activo");
+            aplicarIdiomaModo(obtenerIdiomaActual());
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const elementos = document.querySelectorAll(".aparecer-scroll");
+            const observador = new IntersectionObserver(
+                (entradas) => {
+                    entradas.forEach((entrada) => {
+                        if (entrada.isIntersecting) {
+                            entrada.target.classList.add("visible");
+                            observador.unobserve(entrada.target);
+                        }
+                    });
+                },
+                { threshold: 0.12 }
+            );
+
+            elementos.forEach((el) => observador.observe(el));
+
+            const imgHero = document.getElementById("imagen-hero-scroll");
+            window.addEventListener("scroll", () => {
+                if (!imgHero) return;
+                const movimiento = Math.min(window.scrollY * 0.06, 24);
+                imgHero.style.transform = `translateY(${movimiento}px) scale(1.02)`;
+            }, { passive: true });
+
+            const btnEn = document.querySelector(".selector-idioma button[onclick*=\"'en'\"]");
+            const btnEs = document.querySelector(".selector-idioma button[onclick*=\"'es'\"]");
+            if (btnEn) btnEn.addEventListener("click", () => setTimeout(() => aplicarIdiomaModo("en"), 0));
+            if (btnEs) btnEs.addEventListener("click", () => setTimeout(() => aplicarIdiomaModo("es"), 0));
+        });
+    </script>
+
     <script src="script.js"></script>
 </body>
 </html>
