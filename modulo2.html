@@ -5,6 +5,365 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Módulo 2: Técnicas | TimeWise</title>
     <link rel="stylesheet" href="estilos.css">
+    <style>
+        :root {
+            --fondo-claro: #ffffff;
+            --fondo-suave: #f5f5f7;
+            --cuadro-color: linear-gradient(180deg, #f2f9f5 0%, #fffaf0 100%);
+            --separador-color: linear-gradient(135deg, #eef7f2 0%, #f8faf3 50%, #fef7e6 100%);
+            --texto-principal: #1d1d1f;
+            --texto-secundario: #6e6e73;
+            --borde-sutil: #e5e5ea;
+            --borde-cuadro: #e2ebe5;
+            --acento-verde: #1f6f54;
+            --acento-verde-claro: #e2f1ea;
+            --acento-ambar: #c97306;
+            --acento-ambar-claro: #fef0c7;
+        }
+
+        body {
+            background: var(--fondo-claro);
+            color: var(--texto-principal);
+            margin: 0;
+        }
+
+        .contenedor-modulo {
+            max-width: 1020px;
+            margin: 0 auto;
+            padding: 28px 24px 72px 24px;
+            box-sizing: border-box;
+        }
+
+        .volver-inicio {
+            display: inline-block;
+            color: var(--acento-verde);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .volver-inicio:hover {
+            text-decoration: underline;
+        }
+
+        /* Cuadro de color suave envolviendo el título del módulo */
+        .cuadro-titulo-modulo {
+            background: var(--cuadro-color);
+            border: 1px solid var(--borde-cuadro);
+            border-radius: 26px;
+            padding: 36px 32px;
+            margin-bottom: 38px;
+            box-shadow: 0 16px 36px -24px rgba(29, 29, 31, 0.2);
+        }
+
+        .etiqueta-leccion {
+            background: var(--acento-ambar-claro);
+            color: var(--acento-ambar);
+            font-size: 11.5px;
+            padding: 4px 12px;
+            border-radius: 980px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .cuadro-titulo-modulo h1 {
+            font-size: clamp(1.85rem, 4vw, 2.75rem);
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+            margin: 0 0 12px 0;
+            color: var(--texto-principal);
+            max-width: 760px;
+        }
+
+        .cuadro-titulo-modulo > p {
+            margin: 0 0 22px 0;
+            font-size: 16px;
+            line-height: 1.55;
+            color: var(--texto-secundario);
+            max-width: 680px;
+        }
+
+        .enlaces-rapidos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .enlace-pildora {
+            background: #ffffff;
+            color: var(--texto-principal);
+            border: 1px solid var(--borde-cuadro);
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 980px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .enlace-pildora:hover {
+            background: #f3f7f4;
+        }
+
+        /* Lecciones limpias a ancho completo */
+        .seccion-leccion {
+            padding-bottom: 36px;
+            border-bottom: 1px solid var(--borde-sutil);
+            margin-bottom: 36px;
+        }
+
+        .seccion-leccion h2 {
+            font-size: clamp(1.5rem, 2.9vw, 2.05rem);
+            letter-spacing: -0.02em;
+            color: var(--texto-principal);
+            margin: 0 0 10px 0;
+            line-height: 1.15;
+        }
+
+        .seccion-leccion > p {
+            color: var(--texto-secundario);
+            font-size: 15.5px;
+            line-height: 1.6;
+            margin: 0 0 22px 0;
+            max-width: 720px;
+        }
+
+        .imagen-subtema {
+            width: 100%;
+            max-height: 350px;
+            object-fit: cover;
+            border-radius: 22px;
+            display: block;
+            margin-bottom: 22px;
+            box-shadow: 0 16px 36px -22px rgba(0, 0, 0, 0.2);
+        }
+
+        .grid-tarjetas-doble {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .ficha-interactiva {
+            background: var(--fondo-suave);
+            padding: 22px;
+            border-radius: 18px;
+            cursor: pointer;
+            transition: transform 0.24s ease, background-color 0.24s ease;
+        }
+
+        .ficha-interactiva:hover {
+            transform: translateY(-3px);
+            background: #ededf0;
+        }
+
+        .ficha-interactiva h4 {
+            color: var(--texto-principal);
+            margin: 0 0 8px 0;
+            font-size: 1.02rem;
+        }
+
+        .ficha-interactiva > p:first-of-type {
+            font-size: 14px;
+            color: var(--texto-secundario);
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        .accion-ficha {
+            font-size: 12.5px;
+            color: var(--acento-verde);
+            font-weight: 700;
+            margin: 12px 0 0 0;
+        }
+
+        .detalle-oculto {
+            display: none;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #d8d8de;
+            font-size: 13.5px;
+            line-height: 1.55;
+            color: var(--texto-principal);
+        }
+
+        /* Bloques interactivos con el degradado suave */
+        .bloque-reto {
+            background: var(--separador-color);
+            border: 1px solid var(--borde-cuadro);
+            border-radius: 22px;
+            padding: 28px;
+            margin-bottom: 36px;
+        }
+
+        .bloque-reto h3 {
+            color: var(--texto-principal);
+            margin: 0 0 8px 0;
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+        }
+
+        .bloque-reto > p {
+            font-size: 14.5px;
+            color: var(--texto-secundario);
+            margin: 0 0 18px 0;
+            line-height: 1.55;
+            max-width: 680px;
+        }
+
+        .input-limpio {
+            padding: 10px 14px;
+            border: 1px solid var(--borde-cuadro);
+            border-radius: 12px;
+            font-size: 14px;
+            background: #ffffff;
+            color: var(--texto-principal);
+        }
+
+        .btn-accion-verde {
+            background: var(--acento-verde);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 980px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-accion-verde:hover {
+            transform: scale(1.02);
+            opacity: 0.95;
+        }
+
+        .btn-secundario-pildora {
+            background: #ffffff;
+            color: var(--texto-principal);
+            border: 1px solid var(--borde-cuadro);
+            padding: 8px 16px;
+            border-radius: 980px;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-secundario-pildora:hover {
+            background: #f3f7f4;
+        }
+
+        .pildora-pomodoro {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--acento-verde-claro);
+            color: var(--acento-verde);
+            border: 1px solid transparent;
+            padding: 6px 12px;
+            margin: 4px 6px 0 0;
+            border-radius: 980px;
+            font-weight: 600;
+            font-size: 12.5px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .pildora-pomodoro.hecho {
+            background: var(--acento-verde);
+            color: #ffffff;
+            text-decoration: line-through;
+            opacity: 0.9;
+        }
+
+        .btn-opcion-matriz {
+            background: #ffffff;
+            border: 1px solid var(--borde-cuadro);
+            padding: 12px 16px;
+            border-radius: 14px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--texto-principal);
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .btn-opcion-matriz:hover {
+            background: #f3f7f4;
+            transform: translateY(-1px);
+        }
+
+        .resultado-reto {
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 14px;
+            border: 1px solid var(--borde-cuadro);
+            font-size: 14px;
+            color: var(--texto-principal);
+            display: none;
+            margin-top: 16px;
+            line-height: 1.55;
+            text-align: left;
+        }
+
+        .navegacion-inferior {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .revelar-scroll {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .revelar-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            background: var(--separador-color);
+            border-top: 1px solid var(--borde-cuadro);
+            padding: 22px 16px;
+            text-align: center;
+        }
+
+        @media (max-width: 680px) {
+            .grid-tarjetas-doble {
+                grid-template-columns: 1fr;
+            }
+
+            .contenedor-modulo {
+                padding: 20px 16px 56px 16px;
+            }
+
+            .cuadro-titulo-modulo,
+            .bloque-reto {
+                padding: 24px 18px;
+                border-radius: 22px;
+            }
+
+            .imagen-subtema {
+                max-height: 220px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .revelar-scroll,
+            .ficha-interactiva {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
 </head>
 <body>
 
@@ -23,14 +382,14 @@
                 <span class="enlace-desplegable" data-es="Módulos ▾" data-en="Modules ▾">Módulos ▾</span>
                 <div class="contenido-desplegable">
                     <a href="modulo1.html" data-es="Módulo 1: Fundamentos" data-en="Module 1: Fundamentals">Módulo 1: Fundamentos</a>
-                    <a href="modulo2.html" data-es="Módulo 2: Técnicas" data-en="Module 2: Techniques">Module 2: Techniques</a>
-                    <a href="modulo3.html" data-es="Módulo 3: Herramientas" data-en="Module 3: Tools">Module 3: Tools</a>
-                    <a href="modulo4.html" data-es="Módulo 4: Bienestar" data-en="Module 4: Wellness">Module 4: Wellness</a>
-                    <a href="modulo5.html" data-es="Módulo 5: Hábitos" data-en="Module 5: Habits">Module 5: Habits</a>
+                    <a href="modulo2.html" data-es="Módulo 2: Técnicas" data-en="Module 2: Techniques">Módulo 2: Técnicas</a>
+                    <a href="modulo3.html" data-es="Módulo 3: Herramientas" data-en="Module 3: Tools">Módulo 3: Tools</a>
+                    <a href="modulo4.html" data-es="Módulo 4: Bienestar" data-en="Module 4: Wellness">Módulo 4: Bienestar</a>
+                    <a href="modulo5.html" data-es="Módulo 5: Hábitos" data-en="Module 5: Habits">Módulo 5: Habits</a>
                 </div>
             </div>
 
-            <a href="rutina.html" data-es="Planificador" data-en="Planner">Planner</a>
+            <a href="rutina.html" data-es="Planificador" data-en="Planner">Planificador</a>
             <a href="creditos.html" data-es="Créditos" data-en="Credits">Créditos</a>
         </nav>
 
@@ -40,257 +399,342 @@
         </div>
     </header>
 
-    <!-- CONTENIDO PRINCIPAL CON DISEÑO DE DOS COLUMNAS -->
-    <main class="contenedor-principal" style="display: grid; grid-template-columns: 260px 1fr; gap: 30px; align-items: start;">
-        
-        <!-- BARRA LATERAL / ÍNDICE DEL MÓDULO -->
-        <aside style="background: white; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; position: sticky; top: 90px;">
-            <h4 style="color: #2f855a; margin-top: 0; margin-bottom: 15px; font-size: 16px; border-bottom: 2px solid #e6fffa; padding-bottom: 8px;" data-es="Contenido Módulo 2" data-en="Module 2 Contents">Contenido Módulo 2</h4>
-            <ul style="list-style: none; padding: 0; margin: 0; font-size: 14px;">
-                <li style="margin-bottom: 12px;"><a href="#subtema1" style="color: #4a5568; text-decoration: none; display: block; padding: 6px 10px; border-radius: 6px; background: #f8fafc;" data-es="2.1 Técnica Pomodoro" data-en="2.1 Pomodoro Technique">📌 2.1 Técnica Pomodoro</a></li>
-                <li style="margin-bottom: 12px;"><a href="#subtema2" style="color: #4a5568; text-decoration: none; display: block; padding: 6px 10px; border-radius: 6px; background: #f8fafc;" data-es="2.2 Matriz Eisenhower" data-en="2.2 Eisenhower Matrix">📋 2.2 Matriz Eisenhower</a></li>
-                <li style="margin-bottom: 8px;"><a href="#ejercicio-pomodoro" style="color: #2f855a; text-decoration: none; display: block; padding: 6px 10px; border-radius: 6px; background: #e6fffa; font-weight: 600;" data-es="⚙️ Reto: Registro Pomodoro" data-en="⚙️ Challenge: Pomodoro Classifier">⚙️ Reto: Registro Pomodoro</a></li>
-                <li><a href="#ejercicio-matriz" style="color: #2f855a; text-decoration: none; display: block; padding: 6px 10px; border-radius: 6px; background: #e6fffa; font-weight: 600;" data-es="⚙️ Reto: Clasificador Matriz" data-en="⚙️ Challenge: Matrix Classifier">⚙️ Reto: Clasificador Matriz</a></li>
-            </ul>
-        </aside>
+    <!-- CONTENIDO PRINCIPAL A ANCHO COMPLETO -->
+    <main class="contenedor-modulo">
 
-        <!-- SECCIÓN CENTRAL DE CONTENIDOS -->
-        <div>
-            <!-- ENLACE DE RETORNO AL INICIO -->
-            <div style="margin-bottom: 20px;">
-                <a href="index.html" style="color: #2f855a; text-decoration: none; font-weight: 600; font-size: 14px;" data-es="← Volver al inicio" data-en="← Back to home">← Volver al inicio</a>
+        <a href="index.html" class="volver-inicio" data-es="← Volver al inicio" data-en="← Back to home">← Volver al inicio</a>
+
+        <!-- TÍTULO DEL MÓDULO DENTRO DEL CUADRO DE COLOR SUAVE -->
+        <section class="cuadro-titulo-modulo">
+            <span class="etiqueta-leccion" data-es="Módulo 02" data-en="Module 02">Módulo 02</span>
+            <h1 data-es="Técnicas de Enfoque y Priorización" data-en="Focus and Prioritization Techniques">
+                Técnicas de Enfoque y Priorización
+            </h1>
+            <p data-es="Aplica metodologías prácticas como Pomodoro y la Matriz de Eisenhower para concentrarte en lo importante sin saturarte." data-en="Apply practical methods like Pomodoro and the Eisenhower Matrix to focus on what matters without burning out.">
+                Aplica metodologías prácticas como Pomodoro y la Matriz de Eisenhower para concentrarte en lo importante sin saturarte.
+            </p>
+
+            <div class="enlaces-rapidos">
+                <a href="#subtema1" class="enlace-pildora" data-es="2.1 Técnica Pomodoro" data-en="2.1 Pomodoro Technique">2.1 Técnica Pomodoro</a>
+                <a href="#subtema2" class="enlace-pildora" data-es="2.2 Matriz Eisenhower" data-en="2.2 Eisenhower Matrix">2.2 Matriz Eisenhower</a>
+                <a href="#ejercicio-pomodoro" class="enlace-pildora" data-es="Retos Prácticos ›" data-en="Practical Challenges ›">Retos Prácticos ›</a>
+            </div>
+        </section>
+
+        <!-- SUBTEMA 2.1 -->
+        <section id="subtema1" class="seccion-leccion revelar-scroll">
+            <span class="etiqueta-leccion" data-es="Lección 2.1" data-en="Lesson 2.1">Lección 2.1</span>
+            
+            <h2 data-es="La Técnica Pomodoro para la concentración profunda" 
+                data-en="The Pomodoro Technique for deep focus">
+                La Técnica Pomodoro para la concentración profunda
+            </h2>
+
+            <p data-es="Aprende a dividir tu tiempo en bloques estructurados de trabajo intenso alternados con descansos breves. Esta metodología evita la fatiga cognitiva y optimiza el rendimiento en tareas de desarrollo y diseño." 
+               data-en="Learn to divide your time into structured blocks of intense work alternated with brief breaks. This methodology prevents cognitive fatigue and optimizes performance in development and design tasks.">
+               Aprende a dividir tu tiempo en bloques estructurados de trabajo intenso alternados con descansos breves. Esta metodología evita la fatiga cognitiva y optimiza el rendimiento en tareas de desarrollo y diseño.
+            </p>
+
+            <img class="imagen-subtema" src="https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=1000&q=80" alt="Técnica Pomodoro y enfoque temporal">
+
+            <div class="grid-tarjetas-doble">
+                <div onclick="desplegarDetalle('detalleMod2_1')" class="ficha-interactiva">
+                    <h4 data-es="🍅 Bloque de Trabajo (25 min)" data-en="🍅 Work Block (25 min)">🍅 Bloque de Trabajo (25 min)</h4>
+                    <p data-es="Enfoque total en una sola tarea académica sin revisar el celular." data-en="Total focus on a single academic task without checking the phone.">Enfoque total en una sola tarea académica sin revisar el celular.</p>
+                    <p class="accion-ficha" data-es="Ver consejo ›" data-en="See tip ›">Ver consejo ›</p>
+                    
+                    <div id="detalleMod2_1" class="detalle-oculto">
+                        <strong data-es="Tip:" data-en="Tip:">Tip:</strong> 
+                        <span data-es="Utiliza modo avión y bloqueadores de notificaciones. Si surge una idea ajena, anótala en un papel y vuelve al enfoque." data-en="Use airplane mode and notification blockers. If an external idea comes up, write it on paper and return to focus.">Utiliza modo avión y bloqueadores de notificaciones. Si surge una idea ajena, anótala en un papel y vuelve al enfoque.</span>
+                    </div>
+                </div>
+
+                <div onclick="desplegarDetalle('detalleMod2_2')" class="ficha-interactiva">
+                    <h4 data-es="🌿 Descanso Activo (5 min)" data-en="🌿 Active Break (5 min)">🌿 Descanso Activo (5 min)</h4>
+                    <p data-es="Estira las manos, levántate, hidrátate y aparta la vista de la pantalla." data-en="Stretch your hands, get up, hydrate, and look away from the screen.">Estira las manos, levántate, hidrátate y aparta la vista de la pantalla.</p>
+                    <p class="accion-ficha" data-es="Ver consejo ›" data-en="See tip ›">Ver consejo ›</p>
+                    
+                    <div id="detalleMod2_2" class="detalle-oculto">
+                        <strong data-es="Tip:" data-en="Tip:">Tip:</strong> 
+                        <span data-es="Aplica la regla 20-20-20: mira a 6 metros de distancia durante 20 segundos para relajar la musculatura ocular." data-en="Apply the 20-20-20 rule: look 6 meters away for 20 seconds to relax eye muscles.">Aplica la regla 20-20-20: mira a 6 metros de distancia durante 20 segundos para relajar la musculatura ocular.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EJERCICIO INTERACTIVO 1: REGISTRO DE POMODOROS -->
+        <section id="ejercicio-pomodoro" class="bloque-reto revelar-scroll">
+            <span class="etiqueta-leccion" data-es="Ejercicio Práctico" data-en="Practical Exercise">Ejercicio Práctico</span>
+            <h3 data-es="Planificador de Pomodoros para tu Tarea" data-en="Pomodoro Planner for Your Task">Planificador de Pomodoros para tu Tarea</h3>
+            <p data-es="Escribe una tarea pendiente, elige cuántos bloques de 25 minutos necesita y toca cada bloque generado para ir marcándolo." data-en="Write down a pending task, choose how many 25-minute blocks it needs, and tap each generated block to check it off.">Escribe una tarea pendiente, elige cuántos bloques de 25 minutos necesita y toca cada bloque generado para ir marcándolo.</p>
+            
+            <div style="display: flex; gap: 12px; flex-direction: column;">
+                <input type="text" id="input-tarea" class="input-limpio" data-es-placeholder="Ej. Diseñar interfaz o redactar informe..." data-en-placeholder="E.g. Design interface or write report..." placeholder="Ej. Diseñar interfaz o redactar informe...">
+                <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                    <label for="input-pomodoros" style="font-size: 14px; font-weight: 600; color: var(--texto-principal);" data-es="Bloques estimados (25 min c/u):" data-en="Estimated blocks (25 min each):">Bloques estimados (25 min c/u):</label>
+                    <input type="number" id="input-pomodoros" class="input-limpio" min="1" max="8" value="2" style="width: 72px;">
+                    <button onclick="agregarMetaPomodoro()" class="btn-accion-verde" data-es="Crear Meta Pomodoro" data-en="Create Pomodoro Goal">Crear Meta Pomodoro</button>
+                </div>
             </div>
 
-            <!-- SECCIÓN DE PROGRESO Y GAMIFICACIÓN EN MÓDULO -->
-            <section style="background: #f4f6f9; border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; margin-bottom: 30px; text-align: left; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);">
-                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;">
-                    <h4 style="margin: 0; color: #2d3748; font-size: 1.1rem;" data-es="📊 Tu Progreso en TimeWise" data-en="📊 Your Progress in TimeWise">📊 Tu Progreso en TimeWise</h4>
-                    <div>
-                        <span id="progress-text" style="font-size: 13px; font-weight: 600; color: #3182ce; margin-right: 10px;">Módulos completados: 1 de 5 (20%)</span>
-                        <button onclick="reiniciarProgreso()" style="background: #e53e3e; color: white; border: none; padding: 4px 8px; border-radius: 4px; cursor: pointer; font-size: 11px;" data-es="Reiniciar" data-en="Reset">Reiniciar</button>
-                    </div>
-                </div>
-                
-                <div style="background: #e2e8f0; border-radius: 6px; height: 10px; width: 100%; overflow: hidden; margin-bottom: 12px;">
-                    <div id="progress-bar-fill" style="background: #3182ce; height: 100%; width: 20%; border-radius: 6px; transition: width 0.4s ease;"></div>
-                </div>
+            <div id="lista-pomodoros-generada" class="resultado-reto"></div>
+        </section>
 
-                <div class="badges-wrapper" style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <span style="background: #e2e8f0; color: #718096; padding: 4px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">🏆 Iniciado</span>
-                    <span style="background: #e2e8f0; color: #718096; padding: 4px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">⏱️ Maestro Pomodoro</span>
-                    <span style="background: #e2e8f0; color: #718096; padding: 4px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: 600;">🎯 Planificador Pro</span>
-                </div>
+        <!-- SUBTEMA 2.2 -->
+        <section id="subtema2" class="seccion-leccion revelar-scroll">
+            <span class="etiqueta-leccion" data-es="Lección 2.2" data-en="Lesson 2.2">Lección 2.2</span>
+            
+            <h2 data-es="La Matriz de Eisenhower (Urgente vs Importante)" 
+                data-en="The Eisenhower Matrix (Urgent vs Important)">
+                La Matriz de Eisenhower (Urgente vs Importante)
+            </h2>
 
-                <!-- Mensaje de felicitaciones oculto hasta completar el 100% -->
-                <div id="mensaje-felicitaciones" style="display: none; background: #c6f6d5; color: #22543d; padding: 8px 12px; border-radius: 6px; font-weight: 600; margin-top: 10px; text-align: center; font-size: 13px;"></div>
-            </section>
+            <p data-es="Clasifica tus actividades universitarias según su nivel de urgencia e impacto. Esta herramienta te permite discernir entre apagar incendios de último momento y planificar estratégicamente tus entregas." 
+               data-en="Classify your university activities according to their level of urgency and impact. This tool allows you to discern between putting out last-minute fires and strategically planning your deliverables.">
+               Clasifica tus actividades universitarias según su nivel de urgencia e impacto. Esta herramienta te permite discernir entre apagar incendios de último momento y planificar estratégicamente tus entregas.
+            </p>
 
-            <!-- SUBTEMA 2.1 -->
-            <section id="subtema1" class="tarjeta-modulo" style="margin-bottom: 30px; border-left: 5px solid #2f855a;">
-                <div style="margin-bottom: 15px;">
-                    <span style="background: #e6fffa; color: #2c7a7b; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600; display: inline-block;" data-es="Lección 2.1" data-en="Subtopic 2.1">Bloque 2.1</span>
-                </div>
-                
-                <h1 style="font-size: 24px; color: #1a202c; margin-top: 5px; margin-bottom: 10px;" 
-                    data-es="La Técnica Pomodoro para la concentración profunda" 
-                    data-en="The Pomodoro Technique for deep focus">
-                    La Técnica Pomodoro para la concentración profunda
-                </h1>
+            <img class="imagen-subtema" src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1000&q=80" alt="Matriz de Eisenhower y priorización de tareas">
 
-                <p style="color: #4a5568; line-height: 1.6; margin-bottom: 20px;" 
-                   data-es="Aprende a dividir tu tiempo en bloques estructurados de trabajo intenso alternados con descansos breves. Esta metodología evita la fatiga cognitiva y optimiza el rendimiento en tareas de desarrollo y diseño." 
-                   data-en="Learn to divide your time into structured blocks of intense work alternated with brief breaks. This methodology prevents cognitive fatigue and optimizes performance in development and design tasks.">
-                   Aprende a dividir tu tiempo en bloques estructurados de trabajo intenso alternados con descansos breves. Esta metodología evita la fatiga cognitiva y optimiza el rendimiento en tareas de desarrollo y diseño.
-                </p>
-
-                <!-- IMAGEN ILUSTRATIVA SUBTEMA 2.1 -->
-                <div style="margin-bottom: 25px; text-align: center;">
-                    <img src="https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=900&q=80" alt="Técnica Pomodoro y enfoque temporal" style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
-                    <div onclick="desplegarDetalle('detalleMod2_1')" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #cbd5e0; cursor: pointer; transition: border-color 0.2s;">
-                        <h4 style="color: #2d3748; margin-top: 0;" data-es="🍅 Bloque de Trabajo (25 min)" data-en="🍅 Work Block (25 min)">🍅 Bloque de Trabajo (25 min)</h4>
-                        <p style="font-size: 14px; color: #4a5568;" data-es="Enfoque total en una sola tarea académica sin revisar el celular." data-en="Total focus on a single academic task without checking the phone.">Enfoque total en una sola tarea académica sin revisar el celular.</p>
-                        <p style="font-size: 12px; color: #2f855a; font-weight: 600; margin-top: 10px;" data-es="👉 Haz clic para saber más" data-en="👉 Click to know more">👉 Haz clic para saber más</p>
-                        
-                        <div id="detalleMod2_1" style="display: none; margin-top: 15px; padding-top: 10px; border-top: 1px dashed #cbd5e0; font-size: 13px; color: #2f855a;">
-                            <strong data-es="💡 Saber más (Tip):" data-en="💡 Learn more (Tip):">💡 Saber más (Tip):</strong> 
-                            <span data-es="Utiliza modo avión y bloqueadores de notificaciones. Si surge una idea ajena, anótala en un papel y vuelve al enfoque." data-en="Use airplane mode and notification blockers. If an external idea comes up, write it on paper and return to focus.">Utiliza modo avión y bloqueadores de notificaciones. Si surge una idea ajena, anótala en un papel y vuelve al enfoque.</span>
-                        </div>
-                    </div>
-
-                    <div onclick="desplegarDetalle('detalleMod2_2')" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #cbd5e0; cursor: pointer; transition: border-color 0.2s;">
-                        <h4 style="color: #2d3748; margin-top: 0;" data-es="🌿 Descanso Activo (5 min)" data-en="🌿 Active Break (5 min)">🌿 Descanso Activo (5 min)</h4>
-                        <p style="font-size: 14px; color: #4a5568;" data-es="Estira las manos, levántate, hidrátate y aparta la vista de la pantalla." data-en="Stretch your hands, get up, hydrate, and look away from the screen.">Estira las manos, levántate, hidrátate y aparta la vista de la pantalla.</p>
-                        <p style="font-size: 12px; color: #2f855a; font-weight: 600; margin-top: 10px;" data-es="👉 Haz clic para saber más" data-en="👉 Click to know more">👉 Haz clic para saber más</p>
-                        
-                        <div id="detalleMod2_2" style="display: none; margin-top: 15px; padding-top: 10px; border-top: 1px dashed #cbd5e0; font-size: 13px; color: #2f855a;">
-                            <strong data-es="💡 Saber más (Tip):" data-en="💡 Learn more (Tip):">💡 Saber más (Tip):</strong> 
-                            <span data-es="Aplica la regla 20-20-20: mira a 6 metros de distancia durante 20 segundos para relajar la musculatura ocular." data-en="Apply the 20-20-20 rule: look 6 meters away for 20 seconds to relax eye muscles.">Aplica la regla 20-20-20: mira a 6 metros de distancia durante 20 segundos para relajar la musculatura ocular.</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- EJERCICIO INTERACTIVO 1: REGISTRO DE POMODOROS -->
-            <section id="ejercicio-pomodoro" class="tarjeta-modulo" style="background: #f7fafc; border: 1px solid #e2e8f0; border-top: 5px solid #2f855a; padding: 25px; border-radius: 12px; margin-bottom: 30px;">
-                <h3 style="color: #2f855a; margin-top: 0; margin-bottom: 10px;" data-es="⚙️ Ejercicio Práctico: Planificador de Pomodoros para tu Tarea" data-en="⚙️ Practical Exercise: Pomodoro Planner for Your Task">⚙️ Ejercicio Práctico: Planificador de Pomodoros para tu Tarea</h3>
-                <p style="font-size: 14px; color: #4a5568; margin-bottom: 20px;" data-es="Escribe una tarea pendiente de tu universidad, asígnale cuántos bloques de 25 minutos crees que requiere y genera tu tarjeta de control." data-en="Write down a pending university task, assign how many 25-minute blocks you think it requires, and generate your control card.">Escribe una tarea pendiente de tu universidad, asígnale cuántos bloques de 25 minutos crees que requiere y genera tu tarjeta de control.</p>
-                
-                <div style="display: flex; gap: 10px; flex-direction: column; margin-bottom: 15px;">
-                    <input type="text" id="input-tarea" data-es-placeholder="Ej. Diseñar interfaz o redactar informe..." data-en-placeholder="E.g. Design interface or write report..." placeholder="Ej. Diseñar interfaz o redactar informe..." style="padding: 10px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px;">
-                    <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
-                        <label style="font-size: 14px; font-weight: 600; color: #2d3748;" data-es="Bloques estimados (25 min c/u):" data-en="Estimated blocks (25 min each):">Bloques estimados (25 min c/u):</label>
-                        <input type="number" id="input-pomodoros" min="1" max="8" value="2" style="padding: 8px; width: 60px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px;">
-                        <button onclick="agregarMetaPomodoro()" style="background: #2f855a; color: white; border: none; padding: 9px 18px; border-radius: 6px; font-weight: 600; cursor: pointer;" data-es="Crear Meta Pomodoro" data-en="Create Pomodoro Goal">Crear Meta Pomodoro</button>
+            <div class="grid-tarjetas-doble">
+                <div onclick="desplegarDetalle('detalleMod2_3')" class="ficha-interactiva">
+                    <h4 data-es="🚨 Hacer (Urgente e Importante)" data-en="🚨 Do (Urgent & Important)">🚨 Hacer (Urgente e Importante)</h4>
+                    <p data-es="Tareas con fechas límite próximas y alto impacto académico." data-en="Tasks with upcoming deadlines and high academic impact.">Tareas con fechas límite próximas y alto impacto académico.</p>
+                    <p class="accion-ficha" data-es="Ver consejo ›" data-en="See tip ›">Ver consejo ›</p>
+                    
+                    <div id="detalleMod2_3" class="detalle-oculto">
+                        <strong data-es="Tip:" data-en="Tip:">Tip:</strong> 
+                        <span data-es="Resuélvelas de inmediato dedicándoles bloques de máxima concentración sin distracciones." data-en="Resolve them immediately by devoting blocks of maximum concentration without distractions.">Resuélvelas de inmediato dedicándoles bloques de máxima concentración sin distracciones.</span>
                     </div>
                 </div>
 
-                <div id="lista-pomodoros-generada" style="background: white; padding: 15px; border-radius: 8px; border: 1px dashed #cbd5e0; font-size: 14px; color: #4a5568; display: none;">
-                    <!-- Aquí se muestra la tarjeta interactiva creada -->
-                </div>
-            </section>
-
-            <!-- SUBTEMA 2.2 -->
-            <section id="subtema2" class="tarjeta-modulo" style="margin-bottom: 30px; border-left: 5px solid #319795;">
-                <div style="margin-bottom: 15px;">
-                    <span style="background: #e6fffa; color: #2c7a7b; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 600; display: inline-block;" data-es="Lección 2.2" data-en="Subtopic 2.2">Bloque 2.2</span>
-                </div>
-                
-                <h2 style="font-size: 22px; color: #1a202c; margin-top: 5px; margin-bottom: 10px;" 
-                    data-es="La Matriz de Eisenhower (Urgente vs Importante)" 
-                    data-en="The Eisenhower Matrix (Urgent vs Important)">
-                    La Matriz de Eisenhower (Urgente vs Importante)
-                </h2>
-
-                <p style="color: #4a5568; line-height: 1.6; margin-bottom: 20px;" 
-                   data-es="Clasifica tus actividades universitarias según su nivel de urgencia e impacto. Esta herramienta te permite discernir entre apagar incendios de último momento y planificar estratégicamente tus entregas." 
-                   data-en="Classify your university activities according to their level of urgency and impact. This tool allows you to discern between putting out last-minute fires and strategically planning your deliverables.">
-                   Clasifica tus actividades universitarias según su nivel de urgencia e impacto. Esta herramienta te permite discernir entre apagar incendios de último momento y planificar estratégicamente tus entregas.
-                </p>
-
-                <!-- IMAGEN ILUSTRATIVA SUBTEMA 2.2 -->
-                <div style="margin-bottom: 25px; text-align: center;">
-                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=900&q=80" alt="Matriz de Eisenhower y priorización de tareas" style="width: 100%; max-height: 280px; object-fit: cover; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);">
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
-                    <div onclick="desplegarDetalle('detalleMod2_3')" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #cbd5e0; cursor: pointer; transition: border-color 0.2s;">
-                        <h4 style="color: #2d3748; margin-top: 0;" data-es="🚨 Hacer (Urgente e Importante)" data-en="🚨 Do (Urgent & Important)">🚨 Hacer (Urgente e Importante)</h4>
-                        <p style="font-size: 14px; color: #4a5568;" data-es="Tareas con fechas límite próximas y alto impacto académico." data-en="Tasks with upcoming deadlines and high academic impact.">Tareas con fechas límite próximas y alto impacto académico.</p>
-                        <p style="font-size: 12px; color: #2f855a; font-weight: 600; margin-top: 10px;" data-es="👉 Haz clic para saber más" data-en="👉 Click to know more">👉 Haz clic para saber más</p>
-                        
-                        <div id="detalleMod2_3" style="display: none; margin-top: 15px; padding-top: 10px; border-top: 1px dashed #cbd5e0; font-size: 13px; color: #2f855a;">
-                            <strong data-es="💡 Saber más (Tip):" data-en="💡 Learn more (Tip):">💡 Saber más (Tip):</strong> 
-                            <span data-es="Resuélvelas de inmediato dedicándoles bloques de máxima concentración sin distracciones." data-en="Resolve them immediately by devoting blocks of maximum concentration without distractions.">Resuélvelas de inmediato dedicándoles bloques de máxima concentración sin distracciones.</span>
-                        </div>
-                    </div>
-
-                    <div onclick="desplegarDetalle('detalleMod2_4')" style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #cbd5e0; cursor: pointer; transition: border-color 0.2s;">
-                        <h4 style="color: #2d3748; margin-top: 0;" data-es="📅 Planificar (No Urgente pero Importante)" data-en="📅 Schedule (Not Urgent but Important)">📅 Planificar (No Urgente pero Importante)</h4>
-                        <p style="font-size: 14px; color: #4a5568;" data-es="Proyectos a largo plazo, lecturas previas y autocuidado." data-en="Long-term projects, preparatory readings, and self-care.">Proyectos a largo plazo, lecturas previas y autocuidado.</p>
-                        <p style="font-size: 12px; color: #2f855a; font-weight: 600; margin-top: 10px;" data-es="👉 Haz clic para saber más" data-en="👉 Click to know more">👉 Haz clic para saber más</p>
-                        
-                        <div id="detalleMod2_4" style="display: none; margin-top: 15px; padding-top: 10px; border-top: 1px dashed #cbd5e0; font-size: 13px; color: #2f855a;">
-                            <strong data-es="💡 Saber más (Tip):" data-en="💡 Learn more (Tip):">💡 Saber más (Tip):</strong> 
-                            <span data-es="Establece fechas en tu calendario para evitar que se conviertan en emergencias de última hora." data-en="Set dates in your calendar to prevent them from becoming last-minute emergencies.">Establece fechas en tu calendario para evitar que se conviertan en emergencias de última hora.</span>
-                        </div>
+                <div onclick="desplegarDetalle('detalleMod2_4')" class="ficha-interactiva">
+                    <h4 data-es="📅 Planificar (No Urgente pero Importante)" data-en="📅 Schedule (Not Urgent but Important)">📅 Planificar (No Urgente pero Importante)</h4>
+                    <p data-es="Proyectos a largo plazo, lecturas previas y autocuidado." data-en="Long-term projects, preparatory readings, and self-care.">Proyectos a largo plazo, lecturas previas y autocuidado.</p>
+                    <p class="accion-ficha" data-es="Ver consejo ›" data-en="See tip ›">Ver consejo ›</p>
+                    
+                    <div id="detalleMod2_4" class="detalle-oculto">
+                        <strong data-es="Tip:" data-en="Tip:">Tip:</strong> 
+                        <span data-es="Establece fechas en tu calendario para evitar que se conviertan en emergencias de última hora." data-en="Set dates in your calendar to prevent them from becoming last-minute emergencies.">Establece fechas en tu calendario para evitar que se conviertan en emergencias de última hora.</span>
                     </div>
                 </div>
-            </section>
-
-            <!-- EJERCICIO INTERACTIVO 2: CLASIFICADOR EISENHOWER -->
-            <section id="ejercicio-matriz" class="tarjeta-modulo" style="background: #f7fafc; border: 1px solid #e2e8f0; border-top: 5px solid #319795; padding: 25px; border-radius: 12px; margin-bottom: 30px;">
-                <h3 style="color: #319795; margin-top: 0; margin-bottom: 10px;" data-es="⚙️ Ejercicio Práctico: Clasifica tu Actividad en la Matriz" data-en="⚙️ Practical Exercise: Classify Your Activity in the Matrix">⚙️ Ejercicio Práctico: Clasifica tu Actividad en la Matriz</h3>
-                <p style="font-size: 14px; color: #4a5568; margin-bottom: 20px;" data-es="Selecciona una actividad típica y decide a qué cuadrante de la Matriz de Eisenhower pertenece para evaluar tu criterio estratégico." data-en="Select a typical activity and decide which quadrant of the Eisenhower Matrix it belongs to to evaluate your strategic criteria.">Selecciona una actividad típica y decide a qué cuadrante de la Matriz de Eisenhower pertenece para evaluar tu criterio estratégico.</p>
-                
-                <div style="margin-bottom: 15px;">
-                    <label style="font-size: 14px; font-weight: 600; color: #2d3748; display: block; margin-bottom: 8px;" data-es="Actividad a evaluar:" data-en="Activity to evaluate:">Actividad a evaluar:</label>
-                    <p style="background: white; padding: 12px; border-radius: 6px; border: 1px solid #cbd5e0; font-weight: 600; color: #1a202c;" id="texto-actividad-reto" data-es="Entrega final de un trabajo colaborativo que vence en menos de 24 horas." data-en="Final submission of a collaborative assignment due in less than 24 hours.">Entrega final de un trabajo colaborativo que vence en menos de 24 horas.</p>
-                </div>
-
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
-                    <button onclick="verificarEisenhower('hacer')" style="background: white; border: 1px solid #cbd5e0; padding: 10px; border-radius: 6px; cursor: pointer; text-align: left; font-size: 13px;" data-es="🚨 Hacer (Urgente e Importante)" data-en="🚨 Do (Urgent & Important)">🚨 Hacer (Urgente e Importante)</button>
-                    <button onclick="verificarEisenhower('planificar')" style="background: white; border: 1px solid #cbd5e0; padding: 10px; border-radius: 6px; cursor: pointer; text-align: left; font-size: 13px;" data-es="📅 Planificar (No Urgente pero Importante)" data-en="📅 Schedule (Not Urgent but Important)">📅 Planificar (No Urgente pero Importante)</button>
-                </div>
-
-                <div id="resultado-matriz-reto" style="background: white; padding: 15px; border-radius: 8px; border: 1px dashed #cbd5e0; font-size: 14px; color: #4a5568; display: none;">
-                    <!-- Retroalimentación dinámica -->
-                </div>
-            </section>
-
-            <!-- NAVEGACIÓN INFERIOR -->
-            <div style="display: flex; justify-content: space-between; margin-top: 30px;">
-                <a href="modulo1.html" class="btn-principal" data-es="← Módulo 1" data-en="← Module 1">← Módulo 1</a>
-                <a href="modulo3.html" class="btn-principal" data-es="Módulo 3 →" data-en="Module 3 →">Módulo 3 →</a>
             </div>
+        </section>
+
+        <!-- EJERCICIO INTERACTIVO 2: CLASIFICADOR EISENHOWER -->
+        <section id="ejercicio-matriz" class="bloque-reto revelar-scroll">
+            <span class="etiqueta-leccion" data-es="Ejercicio Práctico" data-en="Practical Exercise">Ejercicio Práctico</span>
+            <h3 data-es="Clasifica tu Actividad en la Matriz" data-en="Classify Your Activity in the Matrix">Clasifica tu Actividad en la Matriz</h3>
+            <p data-es="Elige en qué cuadrante encaja cada situación y rota casos para practicar tu criterio." data-en="Choose which quadrant fits each situation and cycle through cases to practice your judgment.">Elige en qué cuadrante encaja cada situación y rota casos para practicar tu criterio.</p>
+            
+            <div style="margin-bottom: 14px; text-align: left;">
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;">
+                    <span style="font-size: 13px; font-weight: 700; color: var(--texto-secundario);" data-es="Situación:" data-en="Situation:">Situación:</span>
+                    <button type="button" onclick="siguienteCasoMatriz()" class="btn-secundario-pildora" data-es="Siguiente caso ›" data-en="Next case ›">Siguiente caso ›</button>
+                </div>
+                <p id="texto-actividad-reto" style="background: #ffffff; padding: 12px 16px; border-radius: 14px; border: 1px solid var(--borde-cuadro); font-weight: 600; color: var(--texto-principal); margin: 0;">Entrega final de un trabajo colaborativo que vence en menos de 24 horas.</p>
+            </div>
+
+            <div class="grid-tarjetas-doble" style="gap: 12px;">
+                <button onclick="verificarEisenhower('hacer')" class="btn-opcion-matriz" data-es="🚨 Hacer (Urgente e Importante)" data-en="🚨 Do (Urgent & Important)">🚨 Hacer (Urgente e Importante)</button>
+                <button onclick="verificarEisenhower('planificar')" class="btn-opcion-matriz" data-es="📅 Planificar (No Urgente pero Importante)" data-en="📅 Schedule (Not Urgent but Important)">📅 Planificar (No Urgente pero Importante)</button>
+            </div>
+
+            <div id="resultado-matriz-reto" class="resultado-reto"></div>
+        </section>
+
+        <!-- NAVEGACIÓN INFERIOR -->
+        <div class="navegacion-inferior revelar-scroll">
+            <a href="modulo1.html" class="btn-principal" data-es="← Módulo 1" data-en="← Module 1">← Módulo 1</a>
+            <a href="modulo3.html" class="btn-principal" data-es="Módulo 3 →" data-en="Module 3 →">Módulo 3 →</a>
         </div>
+
     </main>
 
     <!-- PIE DE PÁGINA -->
     <footer>
-        <p data-es="Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia" data-en="National Open and Distance University - UNAD | Multimedia Engineering">
+        <p style="margin: 0; font-size: 13.5px; font-weight: 600; color: var(--texto-secundario);"
+           data-es="Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia"
+           data-en="National Open and Distance University - UNAD | Multimedia Engineering">
             Universidad Nacional Abierta y a Distancia - UNAD | Ingeniería Multimedia
         </p>
     </footer>
 
-    <!-- SCRIPT DE INTERACTIVIDAD ESPECÍFICO DE MÓDULO 2 -->
     <script>
-        function desplegarDetalle(id) {
-            const elemento = document.getElementById(id);
-            if (elemento.style.display === "none" || elemento.style.display === "") {
-                elemento.style.display = "block";
+        let metaPomodoroActiva = null;
+
+        const casosMatriz = [
+            {
+                correcta: "hacer",
+                es: {
+                    situacion: "Entrega final de un trabajo colaborativo que vence en menos de 24 horas.",
+                    acierto: "<strong style='color: var(--acento-verde);'>¡Bien pensado!</strong> Al vencer hoy y pesar en tu nota, pertenece a <strong>Hacer</strong>: atiéndela en un bloque sin distracciones.",
+                    error: "<strong style='color: #b91c1c;'>Revisa el plazo.</strong> Como vence en menos de 24 horas e impacta tu calificación, entra en <strong>Hacer</strong>, no solo en Planificar."
+                },
+                en: {
+                    situacion: "Final submission of a collaborative assignment due in less than 24 hours.",
+                    acierto: "<strong style='color: var(--acento-verde);'>Good call!</strong> With a deadline under 24 hours and direct grade impact, it belongs in <strong>Do</strong>: tackle it in a distraction-free block.",
+                    error: "<strong style='color: #b91c1c;'>Check the timeline.</strong> Because it is due in under 24 hours and affects your grade, it goes in <strong>Do</strong> rather than just Schedule."
+                }
+            },
+            {
+                correcta: "planificar",
+                es: {
+                    situacion: "Avanzar el bosquejo de un proyecto del curso que se entrega en tres semanas.",
+                    acierto: "<strong style='color: var(--acento-verde);'>¡Exacto!</strong> Es importante para tu avance pero aún no es emergencia: pertenece a <strong>Planificar</strong> para evitar prisas después.",
+                    error: "<strong style='color: #b91c1c;'>Aún hay margen.</strong> Con tres semanas por delante, no es urgencia de hoy: corresponde a <strong>Planificar</strong>."
+                },
+                en: {
+                    situacion: "Drafting an outline for a course project due in three weeks.",
+                    acierto: "<strong style='color: var(--acento-verde);'>Spot on!</strong> It matters for your progress without being today's fire: it belongs in <strong>Schedule</strong> so it will not turn into a rush later.",
+                    error: "<strong style='color: #b91c1c;'>There is still runway.</strong> With three weeks to go, it is not today's emergency—it belongs in <strong>Schedule</strong>."
+                }
+            },
+            {
+                correcta: "planificar",
+                es: {
+                    situacion: "Reservar un bloque de sueño constante y pausas semanales para cuidar tu energía.",
+                    acierto: "<strong style='color: var(--acento-verde);'>¡Muy bien!</strong> Sostener tu descanso es clave a mediano y largo plazo: encaja en <strong>Planificar</strong> como parte de tu rutina.",
+                    error: "<strong style='color: #b91c1c;'>Piénsalo como rutina.</strong> Cuidar tu descanso sostiene tu energía toda la semana, por lo que encaja mejor en <strong>Planificar</strong>."
+                },
+                en: {
+                    situacion: "Blocking steady sleep hours and weekly breaks to protect your energy.",
+                    acierto: "<strong style='color: var(--acento-verde);'>Nice!</strong> Protecting rest sustains your energy over time, making it a classic fit for <strong>Schedule</strong>.",
+                    error: "<strong style='color: #b91c1c;'>Think of it as routine.</strong> Rest keeps your energy steady across the week, so it fits best in <strong>Schedule</strong>."
+                }
+            }
+        ];
+
+        let indiceCasoMatriz = 0;
+        let ultimaRespuestaMatriz = null;
+
+        function obtenerIdiomaModulo2() {
+            if (document.documentElement.lang === 'en') return 'en';
+            return localStorage.getItem('idiomaTimeWise') || 'es';
+        }
+
+        function renderizarMetaPomodoro() {
+            const contenedor = document.getElementById('lista-pomodoros-generada');
+            if (!metaPomodoroActiva || !contenedor) return;
+
+            const idioma = obtenerIdiomaModulo2();
+            const { tarea, bloques, completados } = metaPomodoroActiva;
+            const totalCompletados = completados.filter(Boolean).length;
+            const pausasSugeridas = Math.max(0, bloques - 1);
+
+            let pildoras = '';
+            for (let i = 0; i < bloques; i++) {
+                const estaHecho = completados[i];
+                pildoras += `<button type="button" onclick="alternarBloquePomodoro(${i})" class="pildora-pomodoro ${estaHecho ? 'hecho' : ''}">🍅 P${i + 1} (25m)</button>`;
+            }
+
+            if (idioma === 'en') {
+                contenedor.innerHTML = `<div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px;">` +
+                    `<strong style="color: var(--acento-verde);">Focus Card: ${tarea}</strong>` +
+                    `<span style="font-size:12.5px; font-weight:700; color:var(--texto-secundario);">Done: ${totalCompletados}/${bloques}</span></div>` +
+                    `<span style="font-size:13px; color:var(--texto-secundario);">${bloques * 25} min focus · ~${pausasSugeridas * 5} min short breaks</span>` +
+                    `<div style="margin-top: 8px;">${pildoras}</div>`;
             } else {
-                elemento.style.display = "none";
+                contenedor.innerHTML = `<div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:6px;">` +
+                    `<strong style="color: var(--acento-verde);">Tarjeta de enfoque: ${tarea}</strong>` +
+                    `<span style="font-size:12.5px; font-weight:700; color:var(--texto-secundario);">Hechos: ${totalCompletados}/${bloques}</span></div>` +
+                    `<span style="font-size:13px; color:var(--texto-secundario);">${bloques * 25} min de enfoque · ~${pausasSugeridas * 5} min en pausas breves</span>` +
+                    `<div style="margin-top: 8px;">${pildoras}</div>`;
             }
         }
 
+        function alternarBloquePomodoro(indice) {
+            if (!metaPomodoroActiva) return;
+            metaPomodoroActiva.completados[indice] = !metaPomodoroActiva.completados[indice];
+            renderizarMetaPomodoro();
+        }
+
         function agregarMetaPomodoro() {
-            let tarea = document.getElementById('input-tarea').value.trim();
-            let bloques = document.getElementById('input-pomodoros').value;
-            let contenedor = document.getElementById('lista-pomodoros-generada');
-            const idiomaActual = localStorage.getItem('idiomaTimeWise') || 'es';
+            const tarea = document.getElementById('input-tarea').value.trim();
+            const bloques = Math.max(1, Math.min(8, parseInt(document.getElementById('input-pomodoros').value, 10) || 1));
+            const contenedor = document.getElementById('lista-pomodoros-generada');
+            const idiomaActual = obtenerIdiomaModulo2();
             
             if (tarea === "") {
                 alert(idiomaActual === 'en' ? "Please write a valid task." : "Por favor escribe una tarea válida.");
                 return;
             }
 
+            metaPomodoroActiva = {
+                tarea,
+                bloques,
+                completados: Array(bloques).fill(false)
+            };
             contenedor.style.display = 'block';
-            let htmlPomodoros = '';
-            for (let i = 1; i <= bloques; i++) {
-                htmlPomodoros += `<span style="display: inline-block; background: #e6fffa; color: #2c7a7b; padding: 4px 8px; margin: 4px; border-radius: 4px; font-weight: 600;">🍅 P${i} (25m)</span>`;
+            renderizarMetaPomodoro();
+        }
+
+        function renderizarCasoMatriz() {
+            const idioma = obtenerIdiomaModulo2();
+            const caso = casosMatriz[indiceCasoMatriz];
+            const textoSituacion = document.getElementById('texto-actividad-reto');
+            if (textoSituacion && caso) {
+                textoSituacion.textContent = caso[idioma].situacion;
             }
 
-            if (idiomaActual === 'en') {
-                contenedor.innerHTML = `<strong style="color: #2f855a;">Focus Card Created:</strong><br>` +
-                    `• <strong>Task:</strong> ${tarea}<br>` +
-                    `• <strong>Estimated structure:</strong> ${bloques} blocks (${bloques * 25} minutes of total work)<br>` +
-                    `<div style="margin-top: 8px;">${htmlPomodoros}</div>`;
-            } else {
-                contenedor.innerHTML = `<strong style="color: #2f855a;">Tarjeta de Enfoque Creada:</strong><br>` +
-                    `• <strong>Tarea:</strong> ${tarea}<br>` +
-                    `• <strong>Estructura estimada:</strong> ${bloques} bloques (${bloques * 25} minutos de trabajo total)<br>` +
-                    `<div style="margin-top: 8px;">${htmlPomodoros}</div>`;
+            const resultado = document.getElementById('resultado-matriz-reto');
+            if (resultado && ultimaRespuestaMatriz) {
+                resultado.style.display = 'block';
+                resultado.innerHTML = ultimaRespuestaMatriz === caso.correcta
+                    ? caso[idioma].acierto
+                    : caso[idioma].error;
             }
+        }
+
+        function siguienteCasoMatriz() {
+            indiceCasoMatriz = (indiceCasoMatriz + 1) % casosMatriz.length;
+            ultimaRespuestaMatriz = null;
+            const resultado = document.getElementById('resultado-matriz-reto');
+            if (resultado) {
+                resultado.style.display = 'none';
+                resultado.innerHTML = '';
+            }
+            renderizarCasoMatriz();
         }
 
         function verificarEisenhower(opcion) {
-            let contenedor = document.getElementById('resultado-matriz-reto');
-            contenedor.style.display = 'block';
-            const idiomaActual = localStorage.getItem('idiomaTimeWise') || 'es';
-
-            if (opcion === 'hacer') {
-                contenedor.innerHTML = idiomaActual === 'en'
-                    ? `<strong style="color: #2f855a;">Correct! 🎯</strong> It belongs to the <strong>Do</strong> quadrant, as it has an immediate deadline and a direct impact on your grades. It requires your urgent attention without distractions.`
-                    : `<strong style="color: #2f855a;">¡Correcto! 🎯</strong> Pertenece al cuadrante <strong>Hacer</strong>, ya que tiene una fecha límite inmediata y un impacto directo en tus calificaciones. Requiere tu atención urgente sin distracciones.`;
-            } else {
-                contenedor.innerHTML = idiomaActual === 'en'
-                    ? `<strong style="color: #c53030;">Incorrect. ⚠️</strong> Since it's due in less than 24 hours and has high impact, it is no longer just a task to schedule, but an emergency or urgent case you must solve (<strong>Do</strong> quadrant).`
-                    : `<strong style="color: #c53030;">Incorrecto. ⚠️</strong> Al vencer en menos de 24 horas y tener alta repercusión, deja de ser una tarea solo para planificar y pasa a ser un caso de emergencia o urgencia que debes resolver (cuadrante <strong>Hacer</strong>).`;
-            }
+            ultimaRespuestaMatriz = opcion;
+            renderizarCasoMatriz();
         }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderizarCasoMatriz();
+
+            const btnEn = document.querySelector(".selector-idioma button[onclick*=\"'en'\"]");
+            const btnEs = document.querySelector(".selector-idioma button[onclick*=\"'es'\"]");
+            if (btnEn) {
+                btnEn.addEventListener("click", () => setTimeout(() => {
+                    renderizarMetaPomodoro();
+                    renderizarCasoMatriz();
+                }, 0));
+            }
+            if (btnEs) {
+                btnEs.addEventListener("click", () => setTimeout(() => {
+                    renderizarMetaPomodoro();
+                    renderizarCasoMatriz();
+                }, 0));
+            }
+
+            const elementos = document.querySelectorAll(".revelar-scroll");
+            const observador = new IntersectionObserver(
+                (entradas) => {
+                    entradas.forEach((entrada) => {
+                        if (entrada.isIntersecting) {
+                            entrada.target.classList.add("visible");
+                            observador.unobserve(entrada.target);
+                        }
+                    });
+                },
+                { threshold: 0.12 }
+            );
+
+            elementos.forEach((el) => observador.observe(el));
+        });
     </script>
     <script src="script.js"></script>
     <script>registrarModuloVisto(2);</script>
